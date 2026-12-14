@@ -60,6 +60,7 @@ h1 em,h2 em { color:#73907b; font-family:'Playfair Display',Georgia,serif; font-
 .steps-list p,.about-copy p { font-size:12px; }
 .footer-note,.copyright { color:#7e897f; font-size:10px; }
 .footer-links a { color:#536258; font-size:11px; }
+.test-launch-link { padding:0;border:0;background:transparent;font-family:inherit;cursor:pointer; }
 
 @media (max-width: 650px) {
   .section-heading>p { font-size:12px; }

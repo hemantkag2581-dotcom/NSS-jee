@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import './App.css'
+import Exam from './Exam'
 
 const tests = [
-  { tag: 'JEE MAIN', title: 'Full Syllabus Mock Test 01', detail: 'Physics · Chemistry · Mathematics', time: '3 hours', questions: '90 questions', date: 'Available now' },
+  { tag: 'JEE MAIN', title: 'Full Syllabus Mock Test 01', detail: 'Physics · Chemistry · Mathematics', time: '3 hours', questions: '75 questions', date: 'Available now' },
   { tag: 'JEE ADVANCED', title: 'Concept Builder: Mechanics', detail: 'Physics · 2 papers', time: '3 hours', questions: '36 questions', date: 'Coming soon' },
 ]
 
@@ -12,8 +13,11 @@ function Arrow({ diagonal = false }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [examOpen, setExamOpen] = useState(false)
 
   const closeMenu = () => setMenuOpen(false)
+
+  if (examOpen) return <Exam onExit={() => setExamOpen(false)} />
 
   return (
     <div className="site-shell">
@@ -71,7 +75,7 @@ function App() {
             <div className="test-card-top"><span className="test-tag">{test.tag}</span><span className={index === 0 ? 'status status-live' : 'status'}><i />{test.date}</span></div>
             <div className="test-number">0{index + 1}</div><h3>{test.title}</h3><p>{test.detail}</p>
             <div className="test-card-meta"><span>◷ &nbsp;{test.time}</span><span>▤ &nbsp;{test.questions}</span></div>
-            <a className={index === 0 ? 'test-link' : 'test-link test-link-muted'} href="#how-it-works">{index === 0 ? 'View test details' : 'Get notified'} <Arrow /></a>
+            {index === 0 ? <button className="test-link test-launch-link" onClick={() => setExamOpen(true)}>Start demo test <Arrow /></button> : <a className="test-link test-link-muted" href="#how-it-works">Get notified <Arrow /></a>}
           </article>)}</div>
           <p className="test-note"><span>✳</span> More test series are on the way. Keep checking back for new practice sets.</p>
         </section>
