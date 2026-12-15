@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import Exam from './Exam'
+import Admin from './Admin'
 
 const tests = [
   { tag: 'JEE MAIN', title: 'Full Syllabus Mock Test 01', detail: 'Physics · Chemistry · Mathematics', time: '3 hours', questions: '75 questions', date: 'Available now' },
@@ -14,10 +15,12 @@ function Arrow({ diagonal = false }) {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [examOpen, setExamOpen] = useState(false)
+  const [adminOpen, setAdminOpen] = useState(false)
 
   const closeMenu = () => setMenuOpen(false)
 
   if (examOpen) return <Exam onExit={() => setExamOpen(false)} />
+  if (adminOpen) return <Admin onExit={() => setAdminOpen(false)} />
 
   return (
     <div className="site-shell">
@@ -34,6 +37,7 @@ function App() {
           <a href="#how-it-works" onClick={closeMenu}>How it works</a>
           <a href="#mentorship" onClick={closeMenu}>Mentorship</a>
           <a href="#about" onClick={closeMenu}>About us</a>
+          <button className="nav-admin" type="button" onClick={() => { closeMenu(); setAdminOpen(true) }}>Admin workspace</button>
           <a className="nav-cta" href="#tests" onClick={closeMenu}>Explore tests <Arrow diagonal /></a>
         </nav>
       </header>
