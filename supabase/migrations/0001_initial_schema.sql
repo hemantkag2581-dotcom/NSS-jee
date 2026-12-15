@@ -3,6 +3,7 @@
 -- Admin roles must be assigned by a trusted project owner, never by public signup.
 
 create extension if not exists pgcrypto;
+create schema if not exists private;
 
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
@@ -33,7 +34,6 @@ create table if not exists public.questions (
   question_type text not null check (question_type in ('MCQ','Numerical')),
   statement text not null,
   options jsonb not null default '[]'::jsonb,
-  correct_answer text not null,
   marks numeric(6,2) not null default 4,
   negative_marks numeric(6,2) not null default 1,
   solution text,
@@ -42,6 +42,17 @@ create table if not exists public.questions (
   is_active boolean not null default true,
   created_at timestamptz not null default now()
 );
+
+-- Keep answer keys outside the exposed public schema. Students must never
+-- receive correct answers through the browser Data API.
+create table if not exists private.question_answers (
+  question_id uuid primary key references public.questions(id) on delete cascade,
+  correct_answer text not null,
+  updated_at timestamptz not null default now()
+);
+alter table private.question_answers enable row level security;
+create policy "Admins manage private answer keys" on private.question_answers
+for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 create table if not exists public.tests (
   id uuid primary key default gen_random_uuid(),
@@ -177,6 +188,6 @@ for update to authenticated using (
 create policy "Admins manage attempt answers" on public.attempt_answers
 for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
--- Deliberately no public read access to private question answers via the anon role.
--- For a production exam, serve answer keys and evaluate submissions only from a
--- trusted server/Edge Function. Never put the Supabase service-role key in the browser.
+-- The private schema is not exposed through the Data API. For exam delivery,
+-- evaluate answer keys only in a trusted server/Edge Function. Never put the
+-- Supabase service-role key in the browser.
