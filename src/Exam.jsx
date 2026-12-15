@@ -29,6 +29,13 @@ function Exam({ onExit }) {
     return () => window.clearInterval(timer)
   }, [stage, submitted])
 
+  useEffect(() => {
+    if (stage === 'exam' && secondsLeft === 0 && !submitted) {
+      setShowSubmit(false)
+      setSubmitted(true)
+    }
+  }, [stage, secondsLeft, submitted])
+
   const key = `${section}-${question}`
   const current = getQuestion(section, question)
   const answeredCount = Object.keys(answers).length
