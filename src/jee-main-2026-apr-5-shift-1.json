@@ -1,0 +1,1796 @@
+{
+  "id": "jee-main-2026-apr-5-shift-1",
+  "name": "JEE Main 2026 · 5 April Shift 1 (Practice CBT)",
+  "testType": "JEE Main",
+  "durationMinutes": 180,
+  "totalMarks": 300,
+  "subjects": [
+    "Mathematics",
+    "Physics",
+    "Chemistry"
+  ],
+  "schedule": {
+    "available": true
+  },
+  "marking": {
+    "correct": 4,
+    "wrong": 1
+  },
+  "hasAnswerKey": false,
+  "scoringNote": "Attempt-only practice. No verified answer key is configured.",
+  "sourcePdf": "/papers/jee-main-2026-apr-5-shift-1.pdf",
+  "questions": [
+    {
+      "id": "Q01",
+      "subject": "Mathematics",
+      "questionNumber": 1,
+      "sourcePage": 2,
+      "type": "mcq",
+      "text": "Let a,b ∈ ℂ. Let α,β be the roots of x²+ax+b=0. If β−α=√11 and β²−α²=3i√11, then (β³−α³)² is equal to:",
+      "options": [
+        {
+          "key": "A",
+          "text": "160"
+        },
+        {
+          "key": "B",
+          "text": "176"
+        },
+        {
+          "key": "C",
+          "text": "194"
+        },
+        {
+          "key": "D",
+          "text": "187"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q02",
+      "subject": "Mathematics",
+      "questionNumber": 2,
+      "sourcePage": 2,
+      "type": "mcq",
+      "text": "Let the sum of the first n terms of an A.P. be 3n²+5n. Then the sum of squares of the first 10 terms of the A.P. is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "10220"
+        },
+        {
+          "key": "B",
+          "text": "12860"
+        },
+        {
+          "key": "C",
+          "text": "15220"
+        },
+        {
+          "key": "D",
+          "text": "19780"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q03",
+      "subject": "Mathematics",
+      "questionNumber": 3,
+      "sourcePage": 2,
+      "type": "mcq",
+      "text": "Let A be a 3×3 matrix such that Aᵀ[1,0,1]ᵀ=[5,2,2]ᵀ, Aᵀ[0,0,1]ᵀ=[3,1,1]ᵀ, A[1,0,1]ᵀ=[3,4,4]ᵀ and A[0,0,1]ᵀ=[1,3,1]ᵀ. If det(A)=1, then det(adj(A²+A)) is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "16"
+        },
+        {
+          "key": "B",
+          "text": "25"
+        },
+        {
+          "key": "C",
+          "text": "49"
+        },
+        {
+          "key": "D",
+          "text": "64"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q04",
+      "subject": "Mathematics",
+      "questionNumber": 4,
+      "sourcePage": 2,
+      "type": "mcq",
+      "text": "Consider the system in x,y,z: x+2y+tz=0; 6x+y+5tz=0; 3x+t²y+f(t)z=0, where f:ℝ→ℝ is differentiable. If it has infinitely many solutions for every t∈ℝ, then f is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "a constant function"
+        },
+        {
+          "key": "B",
+          "text": "strictly increasing on ℝ"
+        },
+        {
+          "key": "C",
+          "text": "strictly decreasing on ℝ"
+        },
+        {
+          "key": "D",
+          "text": "a function with two critical points"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q05",
+      "subject": "Mathematics",
+      "questionNumber": 5,
+      "sourcePage": 2,
+      "type": "mcq",
+      "text": "∑ₙ₌₁¹⁰ 528/[n(n+1)(n+2)] is equal to:",
+      "options": [
+        {
+          "key": "A",
+          "text": "65"
+        },
+        {
+          "key": "B",
+          "text": "130"
+        },
+        {
+          "key": "C",
+          "text": "220"
+        },
+        {
+          "key": "D",
+          "text": "440"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q06",
+      "subject": "Mathematics",
+      "questionNumber": 6,
+      "sourcePage": 2,
+      "type": "mcq",
+      "text": "Let tan A and tan B, where A,B∈(−π/2,π/2), be the roots of x²−2x−5=0. Then 20 sin²((A+B)/2) is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "10+√10"
+        },
+        {
+          "key": "B",
+          "text": "10−2√10"
+        },
+        {
+          "key": "C",
+          "text": "10−3√10"
+        },
+        {
+          "key": "D",
+          "text": "10−√10"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q07",
+      "subject": "Mathematics",
+      "questionNumber": 7,
+      "sourcePage": 2,
+      "type": "mcq",
+      "text": "A letter came either from KANPUR or ANANTPUR. Given that exactly two consecutive letters AN are visible on the envelope, find the probability that it came from ANANTPUR.",
+      "options": [
+        {
+          "key": "A",
+          "text": "7/10"
+        },
+        {
+          "key": "B",
+          "text": "10/17"
+        },
+        {
+          "key": "C",
+          "text": "12/19"
+        },
+        {
+          "key": "D",
+          "text": "7/19"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q08",
+      "subject": "Mathematics",
+      "questionNumber": 8,
+      "sourcePage": 2,
+      "type": "mcq",
+      "text": "The mean deviation about the mean for the data xᵢ: 5,7,9,10,12,15 with frequencies fᵢ: 8,6,2,2,2,6 is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "40/13"
+        },
+        {
+          "key": "B",
+          "text": "42/13"
+        },
+        {
+          "key": "C",
+          "text": "44/13"
+        },
+        {
+          "key": "D",
+          "text": "46/13"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q09",
+      "subject": "Mathematics",
+      "questionNumber": 9,
+      "sourcePage": 2,
+      "type": "mcq",
+      "text": "An ellipse E: x²/a²+y²/b²=1 has focus S(4,0) and eccentricity 4/5. If P(3,α) lies on E and O is the origin, the area of △POS is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "12/5"
+        },
+        {
+          "key": "B",
+          "text": "14/5"
+        },
+        {
+          "key": "C",
+          "text": "24/5"
+        },
+        {
+          "key": "D",
+          "text": "48/5"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q10",
+      "subject": "Mathematics",
+      "questionNumber": 10,
+      "sourcePage": 3,
+      "type": "mcq",
+      "text": "P moves on the circle x²+y²−6x−8y+21=0. The maximum distance of P from the vertex of the parabola x²+6x+y+13=0 is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "8"
+        },
+        {
+          "key": "B",
+          "text": "10"
+        },
+        {
+          "key": "C",
+          "text": "12"
+        },
+        {
+          "key": "D",
+          "text": "9"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q11",
+      "subject": "Mathematics",
+      "questionNumber": 11,
+      "sourcePage": 3,
+      "type": "mcq",
+      "text": "In equilateral triangle PQR, P=(3,5) and side QR lies along x+y=4. If the orthocentre is (α,β), then 9(α+β) is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "16"
+        },
+        {
+          "key": "B",
+          "text": "27"
+        },
+        {
+          "key": "C",
+          "text": "36"
+        },
+        {
+          "key": "D",
+          "text": "48"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q12",
+      "subject": "Mathematics",
+      "questionNumber": 12,
+      "sourcePage": 3,
+      "type": "mcq",
+      "text": "The sum of all integral values of p such that 3sin²x+12cos x−3=p has at least one real solution is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "−54"
+        },
+        {
+          "key": "B",
+          "text": "−60"
+        },
+        {
+          "key": "C",
+          "text": "−75"
+        },
+        {
+          "key": "D",
+          "text": "−84"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q13",
+      "subject": "Mathematics",
+      "questionNumber": 13,
+      "sourcePage": 3,
+      "type": "mcq",
+      "text": "The square of the distance from P(5,6,7) to the line (x−2)/2=(y−5)/3=(z−2)/4 is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "3"
+        },
+        {
+          "key": "B",
+          "text": "5"
+        },
+        {
+          "key": "C",
+          "text": "6"
+        },
+        {
+          "key": "D",
+          "text": "8"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q14",
+      "subject": "Mathematics",
+      "questionNumber": 14,
+      "sourcePage": 3,
+      "type": "mcq",
+      "text": "Let a=√7 i+j−k and b=j+2k. If r×a+a×b=0 and r·a=0, then |3r|² is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "44"
+        },
+        {
+          "key": "B",
+          "text": "54"
+        },
+        {
+          "key": "C",
+          "text": "86"
+        },
+        {
+          "key": "D",
+          "text": "132"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q15",
+      "subject": "Mathematics",
+      "questionNumber": 15,
+      "sourcePage": 3,
+      "type": "mcq",
+      "text": "The distance of the point of intersection of r=(i+j−k)+λ(ai−j), a≠0, and r=(4i−k)+μ(2i+ak) from the origin is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "5"
+        },
+        {
+          "key": "B",
+          "text": "10"
+        },
+        {
+          "key": "C",
+          "text": "17"
+        },
+        {
+          "key": "D",
+          "text": "26"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q16",
+      "subject": "Mathematics",
+      "questionNumber": 16,
+      "sourcePage": 3,
+      "type": "mcq",
+      "text": "The area of R={(x,y): xy≤27, 1≤y≤x²} is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "78 logₑ3−52/3"
+        },
+        {
+          "key": "B",
+          "text": "54 logₑ3−52/3"
+        },
+        {
+          "key": "C",
+          "text": "54 logₑ3−26/3"
+        },
+        {
+          "key": "D",
+          "text": "54 logₑ3+26/3"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q17",
+      "subject": "Mathematics",
+      "questionNumber": 17,
+      "sourcePage": 3,
+      "type": "mcq",
+      "text": "The product of all possible values of α satisfying limₓ→₀ [(1−cos(αx)cos((α+1)x)cos((α+2)x))/sin²((α+1)x)]=2 is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "−2"
+        },
+        {
+          "key": "B",
+          "text": "1"
+        },
+        {
+          "key": "C",
+          "text": "−1"
+        },
+        {
+          "key": "D",
+          "text": "5/4"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q18",
+      "subject": "Mathematics",
+      "questionNumber": 18,
+      "sourcePage": 3,
+      "type": "mcq",
+      "text": "Evaluate ∫₀^∞ [logₑ(x²)/(x²+4)] dx:",
+      "options": [
+        {
+          "key": "A",
+          "text": "πlogₑ2/2"
+        },
+        {
+          "key": "B",
+          "text": "πlogₑ2/4"
+        },
+        {
+          "key": "C",
+          "text": "1+πlogₑ2"
+        },
+        {
+          "key": "D",
+          "text": "2+πlogₑ2"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q19",
+      "subject": "Mathematics",
+      "questionNumber": 19,
+      "sourcePage": 3,
+      "type": "mcq",
+      "text": "Let f:ℝ→ℝ be differentiable, f((x+y)/3)=(f(x)+f(y))/3 for all x,y∈ℝ, and f′(0)=3. The minimum value of g(x)=3+eˣf(x) is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "3(e+1)/e"
+        },
+        {
+          "key": "B",
+          "text": "3(e−1)/e"
+        },
+        {
+          "key": "C",
+          "text": "(3−e)/e"
+        },
+        {
+          "key": "D",
+          "text": "3e"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q20",
+      "subject": "Mathematics",
+      "questionNumber": 20,
+      "sourcePage": 3,
+      "type": "mcq",
+      "text": "Evaluate ∫ from π/6 to π/3 of [(4−cosec²x)/cos⁴x] dx:",
+      "options": [
+        {
+          "key": "A",
+          "text": "11/√3"
+        },
+        {
+          "key": "B",
+          "text": "16/√3"
+        },
+        {
+          "key": "C",
+          "text": "32/(3√3)"
+        },
+        {
+          "key": "D",
+          "text": "64/(3√3)"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q21",
+      "subject": "Mathematics",
+      "questionNumber": 21,
+      "sourcePage": 4,
+      "type": "numeric",
+      "text": "A={1,2,3,4,5,6}. The number of one-to-one functions f:A→A such that f(1)≥3, f(3)≤4 and f(2)+f(3)=5 is ___.",
+      "options": [],
+      "image": ""
+    },
+    {
+      "id": "Q22",
+      "subject": "Mathematics",
+      "questionNumber": 22,
+      "sourcePage": 4,
+      "type": "numeric",
+      "text": "Two players A and B play badminton games. The first to win 5 games wins the series. With no draws, the number of possible ways A can win the series is ___.",
+      "options": [],
+      "image": ""
+    },
+    {
+      "id": "Q23",
+      "subject": "Mathematics",
+      "questionNumber": 23,
+      "sourcePage": 4,
+      "type": "numeric",
+      "text": "If the sum of the coefficients of x⁷ and x¹⁴ in (1/x³−x⁴)ⁿ, x≠0, is zero, then n is ___.",
+      "options": [],
+      "image": ""
+    },
+    {
+      "id": "Q24",
+      "subject": "Mathematics",
+      "questionNumber": 24,
+      "sourcePage": 4,
+      "type": "numeric",
+      "text": "If π/4+∑ₚ₌₁¹¹ tan⁻¹(2^(p−1)/(1+2^(2p−1)))=α, then tan α is ___.",
+      "options": [],
+      "image": ""
+    },
+    {
+      "id": "Q25",
+      "subject": "Mathematics",
+      "questionNumber": 25,
+      "sourcePage": 4,
+      "type": "numeric",
+      "text": "Let y=y(x) solve x sin(y/x)dy=(y sin(y/x)−x)dx, with y(1)=π/2. Let α=cos(y(e^(π/2)/e^12)). The number of integral values of p for which x²+y²−2px+2py+α+2=0 represents a circle of radius r≤6 is ___.",
+      "options": [],
+      "image": ""
+    },
+    {
+      "id": "Q26",
+      "subject": "Physics",
+      "questionNumber": 26,
+      "sourcePage": 5,
+      "type": "mcq",
+      "text": "In a Vernier calipers, when both jaws touch each other, zero of the Vernier scale is shifted to the right of zero of the main scale and Vernier division coincides with a main scale reading. If the value of 1 main scale division is 1 mm and there are 10 Vernier scale divisions, then the Vernier caliper has",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.07 cm negative zero error"
+        },
+        {
+          "key": "B",
+          "text": "0.7 cm negative zero error"
+        },
+        {
+          "key": "C",
+          "text": "0.07 cm positive zero error"
+        },
+        {
+          "key": "D",
+          "text": "0.7 cm positive zero error"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q27",
+      "subject": "Physics",
+      "questionNumber": 27,
+      "sourcePage": 5,
+      "type": "mcq",
+      "text": "L, C and R represent physical quantities inductance, capacitance and resistance respectively. The dimensional formula M L² T⁻⁴ A⁻² corresponds to:",
+      "options": [
+        {
+          "key": "A",
+          "text": "R / √(LC)"
+        },
+        {
+          "key": "B",
+          "text": "R / (LC)"
+        },
+        {
+          "key": "C",
+          "text": "C / √(LR)"
+        },
+        {
+          "key": "D",
+          "text": "(1/R) √(L/C)"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q28",
+      "subject": "Physics",
+      "questionNumber": 28,
+      "sourcePage": 5,
+      "type": "mcq",
+      "text": "When one moves from a point 16 km below the earth's surface to a point 16 km above the earth's surface. The change in g is approximately . The value of is . (Take radius of the earth .)",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.12"
+        },
+        {
+          "key": "B",
+          "text": "0.25"
+        },
+        {
+          "key": "C",
+          "text": "0.50"
+        },
+        {
+          "key": "D",
+          "text": "0.75"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q29",
+      "subject": "Physics",
+      "questionNumber": 29,
+      "sourcePage": 5,
+      "type": "mcq",
+      "text": "Three masses m₁ = 4 kg, m₂ = 4 kg and m₃ = 6 kg are suspended from a fixed, smooth, frictionless pulley as shown in the figure. Find T₁/T₂. Take g = 10 m/s².",
+      "options": [
+        {
+          "key": "A",
+          "text": "5/3"
+        },
+        {
+          "key": "B",
+          "text": "2/3"
+        },
+        {
+          "key": "C",
+          "text": "3/5"
+        },
+        {
+          "key": "D",
+          "text": "2/5"
+        }
+      ],
+      "image": "/questions/jee-main-2026/q029.png"
+    },
+    {
+      "id": "Q30",
+      "subject": "Physics",
+      "questionNumber": 30,
+      "sourcePage": 6,
+      "type": "mcq",
+      "text": "A wedge with mass of 10 kg and all fric- tionless surfaces and the inclined surface making with horizontal. A block with mass 2 kg is placed at the highest point of the wedge as shown in figure is at rest. At wedge ( ) is pulled toward right with constant force of 24 N . Taking the block at rest at , the time taken by it to slide down 8.8 m on the slope, while is on the move, is s. take and",
+      "options": [
+        {
+          "key": "A",
+          "text": "2"
+        },
+        {
+          "key": "B",
+          "text": "4"
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q31",
+      "subject": "Physics",
+      "questionNumber": 31,
+      "sourcePage": 6,
+      "type": "mcq",
+      "text": "The Young's modulus of steel wire of radius and length is . If the radius and length of the wire are dou- bled then the value of",
+      "options": [
+        {
+          "key": "A",
+          "text": "increases by two times"
+        },
+        {
+          "key": "B",
+          "text": "reduces by half"
+        },
+        {
+          "key": "C",
+          "text": "remains unchanged"
+        },
+        {
+          "key": "D",
+          "text": "becomes one fourth"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q32",
+      "subject": "Physics",
+      "questionNumber": 32,
+      "sourcePage": 6,
+      "type": "mcq",
+      "text": "Given below are two statements: one is la- belled as Assertion A and the other is labelled as Reason Statement I : Change in internal energy of a sys- tem containing mole of ideal gas can be written as , where initial temperature, final temperature. Statement II : Relation between degree of free- dom and is Choose the correct answer from the options given below",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both and are true and is the correct explanation of"
+        },
+        {
+          "key": "B",
+          "text": "Both and are true but is NOT the correct explanation of"
+        },
+        {
+          "key": "C",
+          "text": "A is true but is false"
+        },
+        {
+          "key": "D",
+          "text": "A is false but is true"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q33",
+      "subject": "Physics",
+      "questionNumber": 33,
+      "sourcePage": 6,
+      "type": "mcq",
+      "text": "Consider the following statements: A. Zeroth law of thermodynamics gives the concept of temperature. B. First law of thermodynamics gives the concept of internal energy. C. In isothermal expansion of an ideal gas, ΔQ ≠ ΔW. D. Product of an intensive and an extensive variable is extensive. E. The ratio of any extensive variable to mass will be an extensive variable. Choose the correct combination of statements.",
+      "options": [
+        {
+          "key": "A",
+          "text": "C, D and E Only"
+        },
+        {
+          "key": "B",
+          "text": "A, B and C Only"
+        },
+        {
+          "key": "C",
+          "text": "A, B and D Only"
+        },
+        {
+          "key": "D",
+          "text": "B, C and D Only"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q34",
+      "subject": "Physics",
+      "questionNumber": 34,
+      "sourcePage": 7,
+      "type": "mcq",
+      "text": "Refer to the figure. The values of I₁, I₂ and I₃ are:",
+      "options": [
+        {
+          "key": "A",
+          "text": "I₁ = 2.5 A, I₂ = 1.875 A, I₃ = 1.875 A"
+        },
+        {
+          "key": "B",
+          "text": "I₁ = 1.875 A, I₂ = 2.5 A, I₃ = 1.875 A"
+        },
+        {
+          "key": "C",
+          "text": "I₁ = 1.875 A, I₂ = 1.875 A, I₃ = 2.5 A"
+        },
+        {
+          "key": "D",
+          "text": "I₁ = 2.5 A, I₂ = 2.5 A, I₃ = 1.875 A"
+        }
+      ],
+      "image": "/questions/jee-main-2026/q034.png"
+    },
+    {
+      "id": "Q35",
+      "subject": "Physics",
+      "questionNumber": 35,
+      "sourcePage": 7,
+      "type": "mcq",
+      "text": "An electron of mass is moving in an elec- tric field constant , with an initial velocity constant . If , its de Broglie wavelength at time is . ( charge of electron)",
+      "options": [
+        {
+          "key": "A",
+          "text": "4𝜆o [1 − 𝐸o𝑒 2𝑚 𝑡 𝑣o ]"
+        },
+        {
+          "key": "B",
+          "text": "4𝜆o [1 + 𝐸o 𝑒 2𝑚 𝑡 𝑣o ]"
+        },
+        {
+          "key": "C",
+          "text": "4𝜆o [1 + 2𝐸o𝑒 𝑚 𝑡 𝑣o ]"
+        },
+        {
+          "key": "D",
+          "text": "4𝜆o [1 − 2𝐸o𝑒 𝑚 𝑡 𝑣o ]"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q36",
+      "subject": "Physics",
+      "questionNumber": 36,
+      "sourcePage": 7,
+      "type": "mcq",
+      "text": "In the hydrogen atom, the electron makes a transition from the higher orbit (i) to a lower or- bit . The ratio of the radius of the orbits in giv- en by . The wavelength of photon emitted due to this transition is nm. (Given Rydberg constant )",
+      "options": [
+        {
+          "key": "A",
+          "text": "121"
+        },
+        {
+          "key": "B",
+          "text": "242"
+        },
+        {
+          "key": "C",
+          "text": "486"
+        },
+        {
+          "key": "D",
+          "text": "974"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q37",
+      "subject": "Physics",
+      "questionNumber": 37,
+      "sourcePage": 7,
+      "type": "mcq",
+      "text": "A displacement current of 4.0 A can be set up in the space between two parallel plates of a 6 μF capacitor. The rate of change of potential difference across the plates is nearly α × 10⁶ V/s. Find α.",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.58"
+        },
+        {
+          "key": "B",
+          "text": "0.67"
+        },
+        {
+          "key": "C",
+          "text": "0.82"
+        },
+        {
+          "key": "D",
+          "text": "0.75"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q38",
+      "subject": "Physics",
+      "questionNumber": 38,
+      "sourcePage": 7,
+      "type": "mcq",
+      "text": "Refer to the figure. The current between terminals A and B is ___ A.",
+      "options": [
+        {
+          "key": "A",
+          "text": "12.5"
+        },
+        {
+          "key": "B",
+          "text": "1.25"
+        },
+        {
+          "key": "C",
+          "text": "7.5"
+        },
+        {
+          "key": "D",
+          "text": "5"
+        }
+      ],
+      "image": "/questions/jee-main-2026/q038.png"
+    },
+    {
+      "id": "Q39",
+      "subject": "Physics",
+      "questionNumber": 39,
+      "sourcePage": 7,
+      "type": "mcq",
+      "text": "In Young's double slit experiment, the fringe width of the interference pattern produced on the screen is . If the experiment is carried out in another medium having refractive index 1.2 , the fringe width will be .",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.2"
+        },
+        {
+          "key": "B",
+          "text": "2"
+        },
+        {
+          "key": "C",
+          "text": "2.4"
+        },
+        {
+          "key": "D",
+          "text": "2.88"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q40",
+      "subject": "Physics",
+      "questionNumber": 40,
+      "sourcePage": 7,
+      "type": "mcq",
+      "text": "A ray of light passing through an equilateral prism has velocity 2.12 × 10⁸ m/s in the prism material. The minimum angle of deviation is ___ degrees.",
+      "options": [
+        {
+          "key": "A",
+          "text": "45"
+        },
+        {
+          "key": "B",
+          "text": "30"
+        },
+        {
+          "key": "C",
+          "text": "28"
+        },
+        {
+          "key": "D",
+          "text": "58"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q41",
+      "subject": "Physics",
+      "questionNumber": 41,
+      "sourcePage": 8,
+      "type": "mcq",
+      "text": "Light source having wavelength 331 nm is used to generate photo-electrons whose stopping potential is 0.2 V . The work function of the used metal in the experiment is . The value of is . (h = 6.62 × 10−34 J s, e = 1.6 × 10−19C and c = 3 × 108 m/s)",
+      "options": [
+        {
+          "key": "A",
+          "text": "3.68"
+        },
+        {
+          "key": "B",
+          "text": "4.68"
+        },
+        {
+          "key": "C",
+          "text": "5.68"
+        },
+        {
+          "key": "D",
+          "text": "2.68"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q42",
+      "subject": "Physics",
+      "questionNumber": 42,
+      "sourcePage": 8,
+      "type": "mcq",
+      "text": "A compound microscope is designed with two symmetric biconvex lenses. The objective lens is cut vertically, creating two identical plano-con- vex lenses. One of them is used in place of origi- nal objective lens. To retain same magnification keeping the object distance unchanged, the tube length has to be",
+      "options": [
+        {
+          "key": "A",
+          "text": "increased two times"
+        },
+        {
+          "key": "B",
+          "text": "increased times"
+        },
+        {
+          "key": "C",
+          "text": "decreased two times"
+        },
+        {
+          "key": "D",
+          "text": "decreased times"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q43",
+      "subject": "Physics",
+      "questionNumber": 43,
+      "sourcePage": 8,
+      "type": "mcq",
+      "text": "Two wires as shown in the figure below, made of steel and have breaking stress of . Area of cross-section of upper wire is and of lower wire is . The maximum mass that can be added to pan without breaking any wire is kg.",
+      "options": [
+        {
+          "key": "A",
+          "text": "56"
+        },
+        {
+          "key": "B",
+          "text": "38"
+        },
+        {
+          "key": "C",
+          "text": "96"
+        },
+        {
+          "key": "D",
+          "text": "5.6"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q44",
+      "subject": "Physics",
+      "questionNumber": 44,
+      "sourcePage": 8,
+      "type": "mcq",
+      "text": "An a.c. source of angular frequency ω is connected across a resistor R and a capacitor C in series. The current is I. The source frequency is changed to ω/4 (voltage unchanged), and the current becomes I/3. Find the ratio of resistance to reactance at frequency ω.",
+      "options": [
+        {
+          "key": "A",
+          "text": "√(6/7)"
+        },
+        {
+          "key": "B",
+          "text": "√(3/5)"
+        },
+        {
+          "key": "C",
+          "text": "√(7/8)"
+        },
+        {
+          "key": "D",
+          "text": "√(3/4)"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q45",
+      "subject": "Physics",
+      "questionNumber": 45,
+      "sourcePage": 8,
+      "type": "mcq",
+      "text": "For the given logic circuit, which of the fol- lowing inputs combination will make both LED-1 and LED-2 to glow?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A = 0, B = 1, C = 1"
+        },
+        {
+          "key": "B",
+          "text": "A = 1, B = 0, C = 0"
+        },
+        {
+          "key": "C",
+          "text": "A = 1, B = 0, C = 1"
+        },
+        {
+          "key": "D",
+          "text": "A = 1, B = 1, C = 0"
+        }
+      ],
+      "image": "/questions/jee-main-2026/q045.png"
+    },
+    {
+      "id": "Q46",
+      "subject": "Physics",
+      "questionNumber": 46,
+      "sourcePage": 9,
+      "type": "numeric",
+      "text": "A cube has side length 5 cm and modulus of rigidity . The displacement produced by a force of 10 N in the upper face of cube is mm.",
+      "options": [],
+      "image": ""
+    },
+    {
+      "id": "Q47",
+      "subject": "Physics",
+      "questionNumber": 47,
+      "sourcePage": 9,
+      "type": "numeric",
+      "text": "From 18 m height above the ground a ball is dropped from rest . The height above the ground at which the magnitude of velocity equal to the magnitude of acceleration (in the same set of units) due to gravity is m. (Take and neglect the air resistance)",
+      "options": [],
+      "image": ""
+    },
+    {
+      "id": "Q48",
+      "subject": "Physics",
+      "questionNumber": 48,
+      "sourcePage": 9,
+      "type": "numeric",
+      "text": "A transverse wave on a string is described by . where are in cm and in seconds. The least distance between the two successive crests in the wave is cm . (Nearest integer) (𝜋 = 3.14)",
+      "options": [],
+      "image": ""
+    },
+    {
+      "id": "Q49",
+      "subject": "Physics",
+      "questionNumber": 49,
+      "sourcePage": 9,
+      "type": "numeric",
+      "text": "The charged particle moving in a uniform magnetic field of has an acceleration . The value of is",
+      "options": [],
+      "image": ""
+    },
+    {
+      "id": "Q50",
+      "subject": "Physics",
+      "questionNumber": 50,
+      "sourcePage": 9,
+      "type": "numeric",
+      "text": "In the given circuit below inductance values of and are same. The magnetic energy stored in the entire circuit is and that stored in the inductor is . is . (Ignore the mutual inductance if any) 10 N/m 5 2 ____ ____ g = 10 m/s2 y = 3 sin(36t + 0.018x + π/4) x, y t ____ (3 + i ^ 2 ​ )T j ^ 4 − ​ ​ m/s ( i ^ 2 x j ^) 2 x L ​ , L ​ 1 2 L ​ 3 U ​ ( t) L ​ 2 U ​ ( l) U ​ /U ​ t l ____",
+      "options": [],
+      "image": ""
+    },
+    {
+      "id": "Q51",
+      "subject": "Chemistry",
+      "questionNumber": 51,
+      "sourcePage": 10,
+      "type": "mcq",
+      "text": "How many grams of residue are obtained by heating 2.76 g of silver carbonate? (Molar masses: C=12, O=16, Ag=108 g mol⁻¹.)",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.08 g"
+        },
+        {
+          "key": "B",
+          "text": "2.16 g"
+        },
+        {
+          "key": "C",
+          "text": "3.24 g"
+        },
+        {
+          "key": "D",
+          "text": "4.32 g"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q52",
+      "subject": "Chemistry",
+      "questionNumber": 52,
+      "sourcePage": 10,
+      "type": "mcq",
+      "text": "Arrange these multi-electron atomic orbitals in increasing energy: A(n=3,l=2,m=+1), B(n=4,l=0,m=0), C(n=6,l=1,m=0), D(n=5,l=1,m=+1), E(n=2,l=1,m=+1). Choose the correct order.",
+      "options": [
+        {
+          "key": "A",
+          "text": "C < D < B < A < E"
+        },
+        {
+          "key": "B",
+          "text": "B < A < E < C < D"
+        },
+        {
+          "key": "C",
+          "text": "E < C < D < B < A"
+        },
+        {
+          "key": "D",
+          "text": "E < B < A < D < C"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q53",
+      "subject": "Chemistry",
+      "questionNumber": 53,
+      "sourcePage": 10,
+      "type": "mcq",
+      "text": "Identify the correct statements: A. Heisenberg uncertainty principle applies to electrons. B. A 2pₓ orbital is smaller than a 3pₓ orbital. C. The energy of the 2s orbital of H equals that of the 2s orbital of Li. D. Cr electronic configuration is [Ar]3d⁵4s¹.",
+      "options": [
+        {
+          "key": "A",
+          "text": "A, B and C only"
+        },
+        {
+          "key": "B",
+          "text": "A, B and D only"
+        },
+        {
+          "key": "C",
+          "text": "B, C and D only"
+        },
+        {
+          "key": "D",
+          "text": "A, C and D only"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q54",
+      "subject": "Chemistry",
+      "questionNumber": 54,
+      "sourcePage": 10,
+      "type": "mcq",
+      "text": "Find the mole fraction of water in a 10% by weight aqueous urea solution. Molar masses H,O,C,N = 1,16,12,14 g mol⁻¹.",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.825"
+        },
+        {
+          "key": "B",
+          "text": "0.032"
+        },
+        {
+          "key": "C",
+          "text": "0.867"
+        },
+        {
+          "key": "D",
+          "text": "0.967"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q55",
+      "subject": "Chemistry",
+      "questionNumber": 55,
+      "sourcePage": 10,
+      "type": "mcq",
+      "text": "M₃A₂ is a sparingly soluble salt of molar mass y g mol⁻¹ and solubility x g L⁻¹. The ratio of the molar concentration of A³⁻ to the solubility product is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "y⁴/(54x⁴)"
+        },
+        {
+          "key": "B",
+          "text": "y⁵/(108x⁴)"
+        },
+        {
+          "key": "C",
+          "text": "108x⁵/y⁵"
+        },
+        {
+          "key": "D",
+          "text": "y⁴/(108x⁴)"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q56",
+      "subject": "Chemistry",
+      "questionNumber": 56,
+      "sourcePage": 10,
+      "type": "mcq",
+      "text": "Arrange mixtures A: 10 mL 0.2 M Ca(OH)₂ + 25 mL 0.1 M HCl; B: 10 mL 0.01 M H₂SO₄ + 10 mL 0.01 M Ca(OH)₂; C: 10 mL 0.1 M H₂SO₄ + 10 mL 0.1 M KOH in increasing pH.",
+      "options": [
+        {
+          "key": "A",
+          "text": "B < C < A"
+        },
+        {
+          "key": "B",
+          "text": "C < A < B"
+        },
+        {
+          "key": "C",
+          "text": "C < B < A"
+        },
+        {
+          "key": "D",
+          "text": "A < C < B"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q57",
+      "subject": "Chemistry",
+      "questionNumber": 57,
+      "sourcePage": 10,
+      "type": "mcq",
+      "text": "For the first-order gas-phase reaction A→B+C, pᵢ is initial pressure of A and pₜ is the total pressure at time t. The rate constant k is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "(1/t)ln[pᵢ/(2pᵢ−pₜ)]"
+        },
+        {
+          "key": "B",
+          "text": "(1/t)ln[2pᵢ/(pᵢ−pₜ)]"
+        },
+        {
+          "key": "C",
+          "text": "(1/t)ln[pᵢ/(3pᵢ−2pₜ)]"
+        },
+        {
+          "key": "D",
+          "text": "(1/t)ln[3pᵢ/(4pᵢ−pₜ)]"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q58",
+      "subject": "Chemistry",
+      "questionNumber": 58,
+      "sourcePage": 11,
+      "type": "mcq",
+      "text": "Statement I: Electronegativity order is F>O>N. Statement II: Oxidation states of oxygen in OF₂ and in Na₂O are +2 and −2. Choose the correct statement combination.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both true"
+        },
+        {
+          "key": "B",
+          "text": "Both false"
+        },
+        {
+          "key": "C",
+          "text": "I true, II false"
+        },
+        {
+          "key": "D",
+          "text": "I false, II true"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q59",
+      "subject": "Chemistry",
+      "questionNumber": 59,
+      "sourcePage": 11,
+      "type": "mcq",
+      "text": "Which statements are correct? A. Nitrogen oxidation states +1 to +4 disproportionate in acid. B. Nitrogen forms dπ−pπ multiple bonds with small, highly electronegative atoms. C. N−N single bond is stronger than P−P single bond. D. Nitrogen has the highest density in its group due to small size. E. Maximum covalency of nitrogen is four.",
+      "options": [
+        {
+          "key": "A",
+          "text": "B, C and D only"
+        },
+        {
+          "key": "B",
+          "text": "C, D and E only"
+        },
+        {
+          "key": "C",
+          "text": "A, C and E only"
+        },
+        {
+          "key": "D",
+          "text": "A and E only"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q60",
+      "subject": "Chemistry",
+      "questionNumber": 60,
+      "sourcePage": 11,
+      "type": "mcq",
+      "text": "Which is NOT a physical or chemical characteristic of interstitial compounds?",
+      "options": [
+        {
+          "key": "A",
+          "text": "High melting points, higher than pure metals"
+        },
+        {
+          "key": "B",
+          "text": "Very soft and ionic in nature"
+        },
+        {
+          "key": "C",
+          "text": "Retain metallic conductivity"
+        },
+        {
+          "key": "D",
+          "text": "Chemically inert and usually non-stoichiometric"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q61",
+      "subject": "Chemistry",
+      "questionNumber": 61,
+      "sourcePage": 11,
+      "type": "mcq",
+      "text": "Choose the correct statements about metal carbonyls: A. Metal–carbon bonds possess σ and π character. B. Synergic bonding makes the metal–carbon bond weak. C. The metal–carbon σ bond forms by donation of a lone pair on carbon to a vacant metal orbital. D. The metal–carbon π bond forms by donation from a filled metal d orbital to a vacant π* orbital of CO.",
+      "options": [
+        {
+          "key": "A",
+          "text": "A and B only"
+        },
+        {
+          "key": "B",
+          "text": "A, C and D only"
+        },
+        {
+          "key": "C",
+          "text": "B and C only"
+        },
+        {
+          "key": "D",
+          "text": "A and D only"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q62",
+      "subject": "Chemistry",
+      "questionNumber": 62,
+      "sourcePage": 11,
+      "type": "mcq",
+      "text": "Statement I: Each electron in e_g orbitals destabilizes them by +0.6Δ₀ and each t₂g electron stabilizes them by −0.4Δ₀ in an octahedral field. Statement II: In a complex, ligands remove the degeneracy of d orbitals according to crystal field theory.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both correct"
+        },
+        {
+          "key": "B",
+          "text": "Both incorrect"
+        },
+        {
+          "key": "C",
+          "text": "I correct, II incorrect"
+        },
+        {
+          "key": "D",
+          "text": "I incorrect, II correct"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q63",
+      "subject": "Chemistry",
+      "questionNumber": 63,
+      "sourcePage": 12,
+      "type": "mcq",
+      "text": "Statement I: By inductive effect, alkyl carbanion stability is CH₃⁻ > CH₃CH₂⁻ > (CH₃)₂CH⁻ > (CH₃)₃C⁻. Statement II: Allyl and benzyl carbanions are stabilized by inductive effect, not resonance. Choose the correct combination.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both correct"
+        },
+        {
+          "key": "B",
+          "text": "Both incorrect"
+        },
+        {
+          "key": "C",
+          "text": "I correct, II incorrect"
+        },
+        {
+          "key": "D",
+          "text": "I incorrect, II correct"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q64",
+      "subject": "Chemistry",
+      "questionNumber": 64,
+      "sourcePage": 12,
+      "type": "mcq",
+      "text": "P is a hydrocarbon C₈H₁₄. Ozonolysis gives Q; Q under alkali reflux gives R; R with I₂/NaOH gives a yellow precipitate. Acidification gives S, a cyclopentane bearing adjacent exocyclic =CH−CH₃ and −COOH groups. Choose the structure of P. The supplied question-paper copy omits the four structure diagrams for this question.",
+      "unavailable": true,
+      "missingNote": "This question is incomplete in the supplied PDF: its four structure diagrams are missing. It is disabled and excluded from attempts.",
+      "options": [
+        {
+          "key": "A",
+          "text": "A"
+        },
+        {
+          "key": "B",
+          "text": "B"
+        },
+        {
+          "key": "C",
+          "text": "C"
+        },
+        {
+          "key": "D",
+          "text": "D"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q65",
+      "subject": "Chemistry",
+      "questionNumber": 65,
+      "sourcePage": 12,
+      "type": "mcq",
+      "text": "For the Friedel–Crafts alkylation shown (propyl chloride/AlCl₃), which statements are correct? A. Major product is n-propylbenzene. B. Isopropyl carbocation intermediate is also generated. C. Multiple substitution is inevitable. D. An electron-donating substituent on benzene prevents formation of any alkylbenzene.",
+      "options": [
+        {
+          "key": "A",
+          "text": "A and D only"
+        },
+        {
+          "key": "B",
+          "text": "B and C only"
+        },
+        {
+          "key": "C",
+          "text": "A and C only"
+        },
+        {
+          "key": "D",
+          "text": "B and D only"
+        }
+      ],
+      "image": "/questions/jee-main-2026/q065.png"
+    },
+    {
+      "id": "Q66",
+      "subject": "Chemistry",
+      "questionNumber": 66,
+      "sourcePage": 12,
+      "type": "mcq",
+      "text": "Benzyl isocyanide can be obtained from which of the reactant/reagent combinations shown in the diagram?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A and B only"
+        },
+        {
+          "key": "B",
+          "text": "A and C only"
+        },
+        {
+          "key": "C",
+          "text": "B and D only"
+        },
+        {
+          "key": "D",
+          "text": "D and E only"
+        }
+      ],
+      "image": "/questions/jee-main-2026/q066.png"
+    },
+    {
+      "id": "Q67",
+      "subject": "Chemistry",
+      "questionNumber": 67,
+      "sourcePage": 13,
+      "type": "mcq",
+      "text": "A=CH₃CH₂CH₂CH₂CH₂OH, B=CH₂=CHCH₂CH₂CH₃, C=HOCH₂CH₂CH(OH)CH₃. For conversion of B from A, identify reagent D and the product E when C undergoes the same reaction with excess D.",
+      "options": [
+        {
+          "key": "A",
+          "text": "D: conc. H₂SO₄; E: CH₂=CH−CH(OH)CH₃"
+        },
+        {
+          "key": "B",
+          "text": "D: PCC; E: HO−CH₂−CH₂−CH=CH₂"
+        },
+        {
+          "key": "C",
+          "text": "D: PCC; E: CH₂=CH−CH=CH₂"
+        },
+        {
+          "key": "D",
+          "text": "D: conc. H₂SO₄ or H₃PO₄; E: CH₂=CH−CH=CH₂"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q68",
+      "subject": "Chemistry",
+      "questionNumber": 68,
+      "sourcePage": 13,
+      "type": "mcq",
+      "text": "Identify the incorrect statements A–D shown in the diagram.",
+      "options": [
+        {
+          "key": "A",
+          "text": "A and D only"
+        },
+        {
+          "key": "B",
+          "text": "A and C only"
+        },
+        {
+          "key": "C",
+          "text": "B and C only"
+        },
+        {
+          "key": "D",
+          "text": "A and B only"
+        }
+      ],
+      "image": "/questions/jee-main-2026/q068.png"
+    },
+    {
+      "id": "Q69",
+      "subject": "Chemistry",
+      "questionNumber": 69,
+      "sourcePage": 13,
+      "type": "mcq",
+      "text": "Identify the correct statements: A. Glucose exists in two anomeric forms. B. Anomers differ at C−1 in cyclic hemiacetal. C. Melting point of α-anomer exceeds β-anomer. D. Specific rotations are +19° for α and +112° for β. E. α and β anomers are prepared by crystallizing saturated glucose solutions at 303 K and 371 K respectively.",
+      "options": [
+        {
+          "key": "A",
+          "text": "A and B only"
+        },
+        {
+          "key": "B",
+          "text": "B and C only"
+        },
+        {
+          "key": "C",
+          "text": "A, B and D only"
+        },
+        {
+          "key": "D",
+          "text": "A, B and E only"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q70",
+      "subject": "Chemistry",
+      "questionNumber": 70,
+      "sourcePage": 13,
+      "type": "mcq",
+      "text": "Statement I: Sodium dichromate and potassium dichromate are primary standards in titrimetric analysis. Statement II: Phenolphthalein is a weak base and therefore dissociates in acidic medium. Choose the correct combination.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both true"
+        },
+        {
+          "key": "B",
+          "text": "Both false"
+        },
+        {
+          "key": "C",
+          "text": "I true, II false"
+        },
+        {
+          "key": "D",
+          "text": "I false, II true"
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "Q71",
+      "subject": "Chemistry",
+      "questionNumber": 71,
+      "sourcePage": 14,
+      "type": "numeric",
+      "text": "Among BrF₅, XeF₅⁻, BF₄⁻, ICl₄⁻, XeF₄, SF₄, NH₄⁺, ClF₃, XeF₂ and ICl₂⁻, how many species have an sp³d hybridized central atom?",
+      "options": [],
+      "image": ""
+    },
+    {
+      "id": "Q72",
+      "subject": "Chemistry",
+      "questionNumber": 72,
+      "sourcePage": 14,
+      "type": "numeric",
+      "text": "In Carius estimation, 0.2 g of a substance gives 0.6 g BaSO₄. Find the percentage of sulphur. (Molar masses: S=32, BaSO₄=231 g mol⁻¹.)",
+      "options": [],
+      "image": ""
+    },
+    {
+      "id": "Q73",
+      "subject": "Chemistry",
+      "questionNumber": 73,
+      "sourcePage": 14,
+      "type": "numeric",
+      "text": "One mole of phenol reacts with dilute HNO₃ at 298 K to give a mixture of products. Steam distillation separates the less volatile compound X. Find the percentage increase in oxygen in X relative to phenol, in ___×10⁻¹%. (Atomic masses H=1,C=12,N=14,O=16.)",
+      "options": [],
+      "image": ""
+    },
+    {
+      "id": "Q74",
+      "subject": "Chemistry",
+      "questionNumber": 74,
+      "sourcePage": 14,
+      "type": "numeric",
+      "text": "For A(g)⇌B(g)+C(g), the table gives (1/T, log₁₀Kₚ): (0.05,3.5), (0.06,2.5), (0.07,1.5). Find |ΔH°ᵣ/R| from the data (nearest integer).",
+      "options": [],
+      "image": ""
+    },
+    {
+      "id": "Q75",
+      "subject": "Chemistry",
+      "questionNumber": 75,
+      "sourcePage": 14,
+      "type": "numeric",
+      "text": "The half-life of a first-order reaction is 6.93 minutes. Find the time for 99% completion (log 2=0.3010).",
+      "options": [],
+      "image": ""
+    }
+  ]
+}

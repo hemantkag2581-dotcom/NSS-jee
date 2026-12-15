@@ -1,10 +1,13 @@
 import { useState } from 'react'
 import './App.css'
 import Exam from './Exam'
+import { jeeMainPaper } from './jeeMain2025Paper'
+import { jeeMain2026Paper } from './jeeMain2026Paper'
 
 const tests = [
-  { tag: 'JEE MAIN', title: 'Full Syllabus Mock Test 01', detail: 'Physics · Chemistry · Mathematics', time: '3 hours', questions: '75 questions', date: 'Available now' },
-  { tag: 'JEE ADVANCED', title: 'Concept Builder: Mechanics', detail: 'Physics · 2 papers', time: '3 hours', questions: '36 questions', date: 'Coming soon' },
+  { tag: 'JEE MAIN', title: 'JEE Main 2026 · 5 April · Shift 1', detail: 'Physics · Chemistry · Mathematics', time: '3 hours', questions: '75 questions', date: 'Available now', paper: jeeMain2026Paper, action: 'Attempt paper' },
+  { tag: 'JEE MAIN', title: 'JEE Main 2025 · 28 January · Shift 1', detail: 'Physics · Chemistry · Mathematics', time: '3 hours', questions: '75 questions', date: 'Available now', paper: jeeMainPaper, action: 'Start practice test' },
+  { tag: 'JEE ADVANCED', title: 'Concept Builder: Mechanics', detail: 'Physics · 2 papers', time: '3 hours', questions: '36 questions', date: 'Coming soon', paper: null, action: 'Get notified' },
 ]
 
 function Arrow({ diagonal = false }) {
@@ -13,11 +16,11 @@ function Arrow({ diagonal = false }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [examOpen, setExamOpen] = useState(false)
+  const [examPaper, setExamPaper] = useState(null)
 
   const closeMenu = () => setMenuOpen(false)
 
-  if (examOpen) return <Exam onExit={() => setExamOpen(false)} />
+  if (examPaper) return <Exam paper={examPaper} onExit={() => setExamPaper(null)} />
 
   return (
     <div className="site-shell">
@@ -71,11 +74,11 @@ function App() {
 
         <section className="tests-section section-wrap" id="tests">
           <div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> YOUR PREPARATION, YOUR PACE</div><h2>Make every practice<br /><em>session count.</em></h2></div><p>Get comfortable with the exam format, challenge your concepts, and find out where to focus next.</p></div>
-          <div className="test-grid">{tests.map((test, index) => <article className={`test-card ${index === 1 ? 'test-card-muted' : ''}`} key={test.title}>
-            <div className="test-card-top"><span className="test-tag">{test.tag}</span><span className={index === 0 ? 'status status-live' : 'status'}><i />{test.date}</span></div>
+          <div className="test-grid">{tests.map((test, index) => <article className={`test-card ${test.paper ? '' : 'test-card-muted'}`} key={test.title}>
+            <div className="test-card-top"><span className="test-tag">{test.tag}</span><span className={test.paper ? 'status status-live' : 'status'}><i />{test.date}</span></div>
             <div className="test-number">0{index + 1}</div><h3>{test.title}</h3><p>{test.detail}</p>
             <div className="test-card-meta"><span>◷ &nbsp;{test.time}</span><span>▤ &nbsp;{test.questions}</span></div>
-            {index === 0 ? <button className="test-link test-launch-link" onClick={() => setExamOpen(true)}>Start demo test <Arrow /></button> : <a className="test-link test-link-muted" href="#how-it-works">Get notified <Arrow /></a>}
+            {test.paper ? <button className="test-link test-launch-link" onClick={() => setExamPaper(test.paper)}>{test.action} <Arrow /></button> : <a className="test-link test-link-muted" href="#how-it-works">{test.action} <Arrow /></a>}
           </article>)}</div>
           <p className="test-note"><span>✳</span> More test series are on the way. Keep checking back for new practice sets.</p>
         </section>
