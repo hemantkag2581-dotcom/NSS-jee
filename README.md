@@ -1,16 +1,48 @@
-# React + Vite
+# NSS JEE Cell — IIT Roorkee
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React + Vite web application for JEE aspirants, maintained by NSS JEE Cell.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Requirements: Node.js 20.19+ or 22.12+.
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Create a production build with `npm run build`. Run the configured linter with `npm run lint`.
 
-## Expanding the Oxlint configuration
+## Current features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Responsive NSS JEE Cell landing page.
+- JEE Main practice examination interface with instructions, question navigation, answer palette, review markers, countdown timer, automatic submission at zero, and score summary.
+- Admin workspace entry from the main navigation.
+- Question authoring for Physics, Chemistry and Mathematics; MCQ and numerical question types; difficulty, marking scheme, explanation and image URL fields.
+- CSV question import and CSV question-bank export. Use the downloadable template for the expected headers.
+- Test metadata drafts.
+- Chapter resource links for Google Drive, Docs, PDFs and other URLs.
+
+## Important prototype limitations
+
+The current admin workspace uses browser `localStorage`. Its data is private to that browser profile and device. It is not shared with other administrators or students, and it is not a secure authentication or authorization system.
+
+Test drafts are metadata only and are not yet wired to generate published exam sessions from the authored question bank. The current demo examination uses the bundled JEE Main 2025 paper data.
+
+Production requirements still to implement:
+- Backend API and shared database for questions, tests, resources, attempts and results.
+- Secure admin/student authentication and role-based authorization.
+- Server-side test scheduling, delivery, timing and submission.
+- Persistent result history and PDF/Excel/CSV exports.
+- Student-facing chapter-resource browser and mentorship registration workflow.
+- Automated build, lint and browser-level test coverage.
+- Deployment configuration, monitoring, backups and privacy/security review.
+
+Do not use the prototype for real examinations or enter real student personal data until the production backend and access controls are implemented.
+
+## Technology
+
+- React 19
+- Vite 8
+- JavaScript
+- CSS
