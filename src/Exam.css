@@ -250,11 +250,26 @@
 .answer-choice-label b { margin-right:4px; }
 @media (max-width:620px) { .question-prompt { font-size:14px;line-height:1.55; }.question-figure { max-height:35vh; }.paper-answer-list .answer-choice { min-height:38px;padding:8px; } }
 
+/* Mirror the paper's two-column MCQ option layout while keeping each answer selectable. */
+.paper-answer-list { display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); }
+.paper-answer-list.paper-answer-list-stacked { grid-template-columns:minmax(0,1fr); }
+.paper-answer-list .answer-choice-label { font-family:"Cambria Math","STIX Two Text","Times New Roman",serif; }
+@media (max-width:620px) { .paper-answer-list { grid-template-columns:minmax(0,1fr); } }
+
 /* Keep long option text readable on narrow panes and mark source-incomplete items. */
 .paper-answer-list .answer-choice { width:100%;min-width:0;box-sizing:border-box; }
 .paper-answer-list .answer-choice-label { flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere; }
 .paper-answer-list .answer-choice-label b { flex:none; }
 .paper-answer-list.answer-list-disabled .answer-choice { border-style:dashed;background:#f6f7f8;color:#77838a;cursor:not-allowed; }
+.answer-review-toggle { display:flex;justify-content:space-between;align-items:center;width:100%;margin:16px 0 0;padding:12px 14px;border:1px solid #dbe3eb;border-radius:8px;background:#f8fafc;color:#17324d;font:inherit;font-weight:600;font-size:14px;cursor:pointer; }
+.answer-review-list { max-height:38vh;overflow:auto;margin-top:8px;padding:8px 10px;border:1px solid #e1e7ed;border-radius:8px;text-align:left; }
+.answer-review-list h3 { position:sticky;top:-8px;margin:0 -2px 6px;padding:8px 2px;background:#fff;color:#34495e;font-size:13px; }
+.answer-review-item { display:grid;grid-template-columns:44px minmax(110px,1fr) minmax(130px,1fr);gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid #edf0f2;font-size:12px; }
+.answer-review-item b { color:#5b6f82; }
+.answer-review-item.review-correct span:nth-child(2) { color:#16804a; }
+.answer-review-item.review-incorrect span:nth-child(2) { color:#b42318; }
+.answer-review-item.review-unanswered span { color:#788694; }
+@media (max-width:620px) { .answer-review-item { grid-template-columns:38px 1fr; }.answer-review-item span:last-child { grid-column:2; } }
 .paper-missing-note { max-width:780px;margin:0 0 16px;padding:11px 13px;border:1px solid #e8c982;border-radius:4px;background:#fff8e8;color:#70521a;font-size:13px;line-height:1.55; }
 
 

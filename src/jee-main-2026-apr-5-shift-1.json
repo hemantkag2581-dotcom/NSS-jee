@@ -16,8 +16,8 @@
     "correct": 4,
     "wrong": 1
   },
-  "hasAnswerKey": false,
-  "scoringNote": "Attempt-only practice. No verified answer key is configured.",
+  "hasAnswerKey": true,
+  "scoringNote": "Scores use the published answer key. Chemistry question 64 is incomplete in the supplied paper and excluded from scoring.",
   "sourcePdf": "/papers/jee-main-2026-apr-5-shift-1.pdf",
   "questions": [
     {
@@ -45,7 +45,8 @@
           "text": "187"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1
     },
     {
       "id": "Q02",
@@ -72,7 +73,8 @@
           "text": "19780"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q03",
@@ -99,7 +101,8 @@
           "text": "64"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 3
     },
     {
       "id": "Q04",
@@ -126,7 +129,8 @@
           "text": "a function with two critical points"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1
     },
     {
       "id": "Q05",
@@ -153,7 +157,8 @@
           "text": "440"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1
     },
     {
       "id": "Q06",
@@ -180,7 +185,8 @@
           "text": "10−√10"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q07",
@@ -207,7 +213,8 @@
           "text": "7/19"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1
     },
     {
       "id": "Q08",
@@ -234,7 +241,8 @@
           "text": "46/13"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q09",
@@ -261,7 +269,8 @@
           "text": "48/5"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q10",
@@ -288,7 +297,8 @@
           "text": "9"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q11",
@@ -315,7 +325,8 @@
           "text": "48"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 3
     },
     {
       "id": "Q12",
@@ -342,7 +353,8 @@
           "text": "−84"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q13",
@@ -369,7 +381,8 @@
           "text": "8"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q14",
@@ -396,7 +409,8 @@
           "text": "132"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 0
     },
     {
       "id": "Q15",
@@ -423,7 +437,8 @@
           "text": "26"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q16",
@@ -450,7 +465,8 @@
           "text": "54 logₑ3+26/3"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1
     },
     {
       "id": "Q17",
@@ -477,7 +493,8 @@
           "text": "5/4"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q18",
@@ -504,7 +521,8 @@
           "text": "2+πlogₑ2"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1
     },
     {
       "id": "Q19",
@@ -531,7 +549,8 @@
           "text": "3e"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1
     },
     {
       "id": "Q20",
@@ -558,7 +577,8 @@
           "text": "64/(3√3)"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q21",
@@ -568,7 +588,8 @@
       "type": "numeric",
       "text": "A={1,2,3,4,5,6}. The number of one-to-one functions f:A→A such that f(1)≥3, f(3)≤4 and f(2)+f(3)=5 is ___.",
       "options": [],
-      "image": ""
+      "image": "",
+      "correctValue": "72"
     },
     {
       "id": "Q22",
@@ -578,7 +599,8 @@
       "type": "numeric",
       "text": "Two players A and B play badminton games. The first to win 5 games wins the series. With no draws, the number of possible ways A can win the series is ___.",
       "options": [],
-      "image": ""
+      "image": "",
+      "correctValue": "126"
     },
     {
       "id": "Q23",
@@ -588,7 +610,8 @@
       "type": "numeric",
       "text": "If the sum of the coefficients of x⁷ and x¹⁴ in (1/x³−x⁴)ⁿ, x≠0, is zero, then n is ___.",
       "options": [],
-      "image": ""
+      "image": "",
+      "correctValue": "21"
     },
     {
       "id": "Q24",
@@ -598,7 +621,8 @@
       "type": "numeric",
       "text": "If π/4+∑ₚ₌₁¹¹ tan⁻¹(2^(p−1)/(1+2^(2p−1)))=α, then tan α is ___.",
       "options": [],
-      "image": ""
+      "image": "",
+      "correctValue": "2048"
     },
     {
       "id": "Q25",
@@ -606,9 +630,10 @@
       "questionNumber": 25,
       "sourcePage": 4,
       "type": "numeric",
-      "text": "Let y=y(x) solve x sin(y/x)dy=(y sin(y/x)−x)dx, with y(1)=π/2. Let α=cos(y(e^(π/2)/e^12)). The number of integral values of p for which x²+y²−2px+2py+α+2=0 represents a circle of radius r≤6 is ___.",
+      "text": "Let y=y(x) solve x sin(y/x) dy=(y sin(y/x)−x) dx, with y(1)=π/2. Let α=cos(y(e¹²)/e¹²). Find the number of integral values of p for which x²+y²−2px+2py+α+2=0 represents a circle of radius r≤6.",
       "options": [],
-      "image": ""
+      "image": "",
+      "correctValueRule": "nonnegative-integer"
     },
     {
       "id": "Q26",
@@ -635,7 +660,8 @@
           "text": "0.7 cm positive zero error"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q27",
@@ -662,7 +688,8 @@
           "text": "(1/R) √(L/C)"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 0
     },
     {
       "id": "Q28",
@@ -670,7 +697,7 @@
       "questionNumber": 28,
       "sourcePage": 5,
       "type": "mcq",
-      "text": "When one moves from a point 16 km below the earth's surface to a point 16 km above the earth's surface. The change in g is approximately . The value of is . (Take radius of the earth .)",
+      "text": "When moving from a point 16 km below Earth's surface to a point 16 km above it, the change in g is approximately α%. Find α. Take Earth's radius as 6400 km.",
       "options": [
         {
           "key": "A",
@@ -689,7 +716,8 @@
           "text": "0.75"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1
     },
     {
       "id": "Q29",
@@ -716,7 +744,8 @@
           "text": "2/5"
         }
       ],
-      "image": "/questions/jee-main-2026/q029.png"
+      "image": "/questions/jee-main-2026/q029.png",
+      "acceptedOptionIndexes": 0
     },
     {
       "id": "Q30",
@@ -724,7 +753,7 @@
       "questionNumber": 30,
       "sourcePage": 6,
       "type": "mcq",
-      "text": "A wedge with mass of 10 kg and all fric- tionless surfaces and the inclined surface making with horizontal. A block with mass 2 kg is placed at the highest point of the wedge as shown in figure is at rest. At wedge ( ) is pulled toward right with constant force of 24 N . Taking the block at rest at , the time taken by it to slide down 8.8 m on the slope, while is on the move, is s. take and",
+      "text": "A wedge Y of mass 10 kg has frictionless surfaces and an inclined surface making an angle of 37° with the horizontal. A block X of mass 2 kg rests at the highest point of the wedge. At t=0, wedge Y is pulled to the right by a constant force f=24 N. Starting from rest, the block slides 8.8 m down the slope while Y is moving. Find the time taken. Take tan 37°=3/4 and g=10 m/s².",
       "options": [
         {
           "key": "A",
@@ -736,14 +765,15 @@
         },
         {
           "key": "C",
-          "text": ""
+          "text": "√2"
         },
         {
           "key": "D",
-          "text": ""
+          "text": "2√2"
         }
       ],
-      "image": ""
+      "image": "/questions/jee-main-2026/q030.png",
+      "acceptedOptionIndexes": 0
     },
     {
       "id": "Q31",
@@ -751,7 +781,7 @@
       "questionNumber": 31,
       "sourcePage": 6,
       "type": "mcq",
-      "text": "The Young's modulus of steel wire of radius and length is . If the radius and length of the wire are dou- bled then the value of",
+      "text": "The Young's modulus of a steel wire of radius r and length L is Y. If both r and L are doubled, what happens to Y?",
       "options": [
         {
           "key": "A",
@@ -770,7 +800,8 @@
           "text": "becomes one fourth"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q32",
@@ -778,26 +809,28 @@
       "questionNumber": 32,
       "sourcePage": 6,
       "type": "mcq",
-      "text": "Given below are two statements: one is la- belled as Assertion A and the other is labelled as Reason Statement I : Change in internal energy of a sys- tem containing mole of ideal gas can be written as , where initial temperature, final temperature. Statement II : Relation between degree of free- dom and is Choose the correct answer from the options given below",
+      "text": "Two statements are given:\nAssertion (A): The change in internal energy of a system containing n moles of an ideal gas is ΔU=nCᵥ(T_f−T_i)=nR/(γ−1)(T_f−T_i), where γ=Cₚ/Cᵥ, T_i is the initial temperature and T_f is the final temperature.\nReason (R): The relation between the degree of freedom f and γ is γ=1+2/f.\nChoose the correct option.",
       "options": [
         {
           "key": "A",
-          "text": "Both and are true and is the correct explanation of"
+          "text": "Both A and R are true, and R is the correct explanation of A"
         },
         {
           "key": "B",
-          "text": "Both and are true but is NOT the correct explanation of"
+          "text": "Both A and R are true, but R is not the correct explanation of A"
         },
         {
           "key": "C",
-          "text": "A is true but is false"
+          "text": "A is true, but R is false"
         },
         {
           "key": "D",
-          "text": "A is false but is true"
+          "text": "A is false, but R is true"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1,
+      "optionLayout": "stacked"
     },
     {
       "id": "Q33",
@@ -805,7 +838,7 @@
       "questionNumber": 33,
       "sourcePage": 6,
       "type": "mcq",
-      "text": "Consider the following statements: A. Zeroth law of thermodynamics gives the concept of temperature. B. First law of thermodynamics gives the concept of internal energy. C. In isothermal expansion of an ideal gas, ΔQ ≠ ΔW. D. Product of an intensive and an extensive variable is extensive. E. The ratio of any extensive variable to mass will be an extensive variable. Choose the correct combination of statements.",
+      "text": "Consider the following statements:\nA. Zeroth law of thermodynamics gives the concept of temperature.\nB. First law of thermodynamics gives the concept of internal energy.\nC. In isothermal expansion of an ideal gas, ΔQ ≠ ΔW.\nD. Product of an intensive and an extensive variable is extensive.\nE. The ratio of any extensive variable to mass will be an extensive variable.\nChoose the correct combination of statements.",
       "options": [
         {
           "key": "A",
@@ -824,7 +857,9 @@
           "text": "B, C and D Only"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1,
+      "optionLayout": "stacked"
     },
     {
       "id": "Q34",
@@ -851,7 +886,8 @@
           "text": "I₁ = 2.5 A, I₂ = 2.5 A, I₃ = 1.875 A"
         }
       ],
-      "image": "/questions/jee-main-2026/q034.png"
+      "image": "/questions/jee-main-2026/q034.png",
+      "acceptedOptionIndexes": 1
     },
     {
       "id": "Q35",
@@ -859,26 +895,27 @@
       "questionNumber": 35,
       "sourcePage": 7,
       "type": "mcq",
-      "text": "An electron of mass is moving in an elec- tric field constant , with an initial velocity constant . If , its de Broglie wavelength at time is . ( charge of electron)",
+      "text": "An electron of mass m moves in an electric field E⃗=−2E₀ î (E₀>0 constant) with initial velocity v⃗=v₀ î (v₀>0 constant). If its initial de Broglie wavelength is λ₀=h/(4mv₀), what is its wavelength at time t? (e is the magnitude of the electron charge.)",
       "options": [
         {
           "key": "A",
-          "text": "4𝜆o [1 − 𝐸o𝑒 2𝑚 𝑡 𝑣o ]"
+          "text": "4λ₀/[1−E₀et/(2mv₀)]"
         },
         {
           "key": "B",
-          "text": "4𝜆o [1 + 𝐸o 𝑒 2𝑚 𝑡 𝑣o ]"
+          "text": "4λ₀/[1+E₀et/(2mv₀)]"
         },
         {
           "key": "C",
-          "text": "4𝜆o [1 + 2𝐸o𝑒 𝑚 𝑡 𝑣o ]"
+          "text": "4λ₀/[1+2E₀et/(mv₀)]"
         },
         {
           "key": "D",
-          "text": "4𝜆o [1 − 2𝐸o𝑒 𝑚 𝑡 𝑣o ]"
+          "text": "4λ₀/[1−2E₀et/(mv₀)]"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q36",
@@ -886,7 +923,7 @@
       "questionNumber": 36,
       "sourcePage": 7,
       "type": "mcq",
-      "text": "In the hydrogen atom, the electron makes a transition from the higher orbit (i) to a lower or- bit . The ratio of the radius of the orbits in giv- en by . The wavelength of photon emitted due to this transition is nm. (Given Rydberg constant )",
+      "text": "In a hydrogen atom, an electron transitions from a higher orbit i to a lower orbit f. The orbit-radius ratio is rᵢ:r_f=16:4. Find the wavelength of the emitted photon in nm. (Rydberg constant = 1.0973×10⁷ m⁻¹.)",
       "options": [
         {
           "key": "A",
@@ -905,7 +942,8 @@
           "text": "974"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1
     },
     {
       "id": "Q37",
@@ -932,7 +970,8 @@
           "text": "0.75"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q38",
@@ -959,7 +998,8 @@
           "text": "5"
         }
       ],
-      "image": "/questions/jee-main-2026/q038.png"
+      "image": "/questions/jee-main-2026/q038.png",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q39",
@@ -967,7 +1007,7 @@
       "questionNumber": 39,
       "sourcePage": 7,
       "type": "mcq",
-      "text": "In Young's double slit experiment, the fringe width of the interference pattern produced on the screen is . If the experiment is carried out in another medium having refractive index 1.2 , the fringe width will be .",
+      "text": "In Young's double-slit experiment, the fringe width is 2.4 μm. If the experiment is performed in a medium of refractive index 1.2, the fringe width becomes ___ μm.",
       "options": [
         {
           "key": "A",
@@ -986,7 +1026,8 @@
           "text": "2.88"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q40",
@@ -1013,7 +1054,8 @@
           "text": "58"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q41",
@@ -1021,7 +1063,7 @@
       "questionNumber": 41,
       "sourcePage": 8,
       "type": "mcq",
-      "text": "Light source having wavelength 331 nm is used to generate photo-electrons whose stopping potential is 0.2 V . The work function of the used metal in the experiment is . The value of is . (h = 6.62 × 10−34 J s, e = 1.6 × 10−19C and c = 3 × 108 m/s)",
+      "text": "Light of wavelength 331 nm produces photoelectrons with stopping potential 0.2 V. The work function of the metal is α×10⁻¹⁹ J. Find α. (h=6.62×10⁻³⁴ J·s, e=1.6×10⁻¹⁹ C, c=3×10⁸ m/s.)",
       "options": [
         {
           "key": "A",
@@ -1040,7 +1082,8 @@
           "text": "2.68"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1
     },
     {
       "id": "Q42",
@@ -1048,7 +1091,7 @@
       "questionNumber": 42,
       "sourcePage": 8,
       "type": "mcq",
-      "text": "A compound microscope is designed with two symmetric biconvex lenses. The objective lens is cut vertically, creating two identical plano-con- vex lenses. One of them is used in place of origi- nal objective lens. To retain same magnification keeping the object distance unchanged, the tube length has to be",
+      "text": "A compound microscope uses two symmetric biconvex lenses. The objective is cut vertically into two identical plano-convex lenses, and one replaces the original objective. To retain the same magnification while keeping object distance unchanged, the tube length must be:",
       "options": [
         {
           "key": "A",
@@ -1056,7 +1099,7 @@
         },
         {
           "key": "B",
-          "text": "increased times"
+          "text": "increased 3/2 times"
         },
         {
           "key": "C",
@@ -1064,10 +1107,11 @@
         },
         {
           "key": "D",
-          "text": "decreased times"
+          "text": "decreased 3/2 times"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1
     },
     {
       "id": "Q43",
@@ -1075,7 +1119,7 @@
       "questionNumber": 43,
       "sourcePage": 8,
       "type": "mcq",
-      "text": "Two wires as shown in the figure below, made of steel and have breaking stress of . Area of cross-section of upper wire is and of lower wire is . The maximum mass that can be added to pan without breaking any wire is kg.",
+      "text": "Two steel wires in the figure have breaking stress 12×10⁸ N/m². Their cross-sectional areas are 0.008 cm² (upper wire) and 0.004 cm² (lower wire). A 30 kg mass hangs from the upper wire and a 10 kg mass from the lower wire; a pan hangs below. What maximum additional mass can be placed in the pan without breaking either wire?",
       "options": [
         {
           "key": "A",
@@ -1094,7 +1138,8 @@
           "text": "5.6"
         }
       ],
-      "image": ""
+      "image": "/questions/jee-main-2026/q043.png",
+      "acceptedOptionIndexes": 1
     },
     {
       "id": "Q44",
@@ -1121,7 +1166,8 @@
           "text": "√(3/4)"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q45",
@@ -1129,7 +1175,7 @@
       "questionNumber": 45,
       "sourcePage": 8,
       "type": "mcq",
-      "text": "For the given logic circuit, which of the fol- lowing inputs combination will make both LED-1 and LED-2 to glow?",
+      "text": "For the given logic circuit, which input combination will make both LED-1 and LED-2 glow?",
       "options": [
         {
           "key": "A",
@@ -1148,7 +1194,8 @@
           "text": "A = 1, B = 1, C = 0"
         }
       ],
-      "image": "/questions/jee-main-2026/q045.png"
+      "image": "/questions/jee-main-2026/q045.png",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q46",
@@ -1156,9 +1203,10 @@
       "questionNumber": 46,
       "sourcePage": 9,
       "type": "numeric",
-      "text": "A cube has side length 5 cm and modulus of rigidity . The displacement produced by a force of 10 N in the upper face of cube is mm.",
+      "text": "A cube has side length 5 cm and modulus of rigidity 10⁵ N/m². A force of 10 N displaces its upper face by ___ mm.",
       "options": [],
-      "image": ""
+      "image": "",
+      "correctValue": "2"
     },
     {
       "id": "Q47",
@@ -1166,9 +1214,10 @@
       "questionNumber": 47,
       "sourcePage": 9,
       "type": "numeric",
-      "text": "From 18 m height above the ground a ball is dropped from rest . The height above the ground at which the magnitude of velocity equal to the magnitude of acceleration (in the same set of units) due to gravity is m. (Take and neglect the air resistance)",
+      "text": "A ball is dropped from rest from a height of 18 m. At what height above the ground is the magnitude of its velocity numerically equal to the magnitude of its acceleration due to gravity? Take g=10 m/s² and neglect air resistance. Answer in metres.",
       "options": [],
-      "image": ""
+      "image": "",
+      "correctValue": "13"
     },
     {
       "id": "Q48",
@@ -1176,9 +1225,10 @@
       "questionNumber": 48,
       "sourcePage": 9,
       "type": "numeric",
-      "text": "A transverse wave on a string is described by . where are in cm and in seconds. The least distance between the two successive crests in the wave is cm . (Nearest integer) (𝜋 = 3.14)",
+      "text": "A transverse wave on a string is described by y=3 sin(36t+0.018x+π/4), where x and y are in cm and t is in seconds. Find the least distance between two successive crests, in cm (nearest integer). Take π=3.14.",
       "options": [],
-      "image": ""
+      "image": "",
+      "correctValue": "349"
     },
     {
       "id": "Q49",
@@ -1186,9 +1236,10 @@
       "questionNumber": 49,
       "sourcePage": 9,
       "type": "numeric",
-      "text": "The charged particle moving in a uniform magnetic field of has an acceleration . The value of is",
+      "text": "A charged particle moving in a uniform magnetic field B⃗=(3î+2ĵ) T has acceleration a⃗=(4î−(x/2)ĵ) m/s². Find x.",
       "options": [],
-      "image": ""
+      "image": "",
+      "correctValue": "12"
     },
     {
       "id": "Q50",
@@ -1196,9 +1247,10 @@
       "questionNumber": 50,
       "sourcePage": 9,
       "type": "numeric",
-      "text": "In the given circuit below inductance values of and are same. The magnetic energy stored in the entire circuit is and that stored in the inductor is . is . (Ignore the mutual inductance if any) 10 N/m 5 2 ____ ____ g = 10 m/s2 y = 3 sin(36t + 0.018x + π/4) x, y t ____ (3 + i ^ 2 ​ )T j ^ 4 − ​ ​ m/s ( i ^ 2 x j ^) 2 x L ​ , L ​ 1 2 L ​ 3 U ​ ( t) L ​ 2 U ​ ( l) U ​ /U ​ t l ____",
+      "text": "In the circuit shown, inductances L₁, L₂ and L₃ are equal. The magnetic energy stored in the entire circuit is Uₜ, and the energy stored in inductor L₂ is Uₗ. Find Uₜ/Uₗ. Ignore mutual inductance.",
       "options": [],
-      "image": ""
+      "image": "/questions/jee-main-2026/q050.png",
+      "correctValue": "6"
     },
     {
       "id": "Q51",
@@ -1225,7 +1277,8 @@
           "text": "4.32 g"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1
     },
     {
       "id": "Q52",
@@ -1252,7 +1305,8 @@
           "text": "E < B < A < D < C"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 3
     },
     {
       "id": "Q53",
@@ -1260,7 +1314,7 @@
       "questionNumber": 53,
       "sourcePage": 10,
       "type": "mcq",
-      "text": "Identify the correct statements: A. Heisenberg uncertainty principle applies to electrons. B. A 2pₓ orbital is smaller than a 3pₓ orbital. C. The energy of the 2s orbital of H equals that of the 2s orbital of Li. D. Cr electronic configuration is [Ar]3d⁵4s¹.",
+      "text": "Identify the correct statements:\nA. Heisenberg uncertainty principle applies to electrons.\nB. A 2pₓ orbital is smaller than a 3pₓ orbital.\nC. The energy of the 2s orbital of H equals that of the 2s orbital of Li.\nD. Cr electronic configuration is [Ar]3d⁵4s¹.",
       "options": [
         {
           "key": "A",
@@ -1279,7 +1333,9 @@
           "text": "A, C and D only"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1,
+      "optionLayout": "stacked"
     },
     {
       "id": "Q54",
@@ -1306,7 +1362,8 @@
           "text": "0.967"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 3
     },
     {
       "id": "Q55",
@@ -1333,7 +1390,8 @@
           "text": "y⁴/(108x⁴)"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 0
     },
     {
       "id": "Q56",
@@ -1360,7 +1418,8 @@
           "text": "A < C < B"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2
     },
     {
       "id": "Q57",
@@ -1387,7 +1446,8 @@
           "text": "(1/t)ln[3pᵢ/(4pᵢ−pₜ)]"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 0
     },
     {
       "id": "Q58",
@@ -1395,7 +1455,7 @@
       "questionNumber": 58,
       "sourcePage": 11,
       "type": "mcq",
-      "text": "Statement I: Electronegativity order is F>O>N. Statement II: Oxidation states of oxygen in OF₂ and in Na₂O are +2 and −2. Choose the correct statement combination.",
+      "text": "Statement I: Electronegativity order is F>O>N.\nStatement II: Oxidation states of oxygen in OF₂ and in Na₂O are +2 and −2.\nChoose the correct statement combination.",
       "options": [
         {
           "key": "A",
@@ -1414,7 +1474,9 @@
           "text": "I false, II true"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 0,
+      "optionLayout": "stacked"
     },
     {
       "id": "Q59",
@@ -1441,7 +1503,8 @@
           "text": "A and E only"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 3
     },
     {
       "id": "Q60",
@@ -1468,7 +1531,8 @@
           "text": "Chemically inert and usually non-stoichiometric"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1
     },
     {
       "id": "Q61",
@@ -1476,7 +1540,7 @@
       "questionNumber": 61,
       "sourcePage": 11,
       "type": "mcq",
-      "text": "Choose the correct statements about metal carbonyls: A. Metal–carbon bonds possess σ and π character. B. Synergic bonding makes the metal–carbon bond weak. C. The metal–carbon σ bond forms by donation of a lone pair on carbon to a vacant metal orbital. D. The metal–carbon π bond forms by donation from a filled metal d orbital to a vacant π* orbital of CO.",
+      "text": "Choose the correct statements about metal carbonyls:\nA. Metal–carbon bonds possess σ and π character.\nB. Synergic bonding makes the metal–carbon bond weak.\nC. The metal–carbon σ bond forms by donation of a lone pair on carbon to a vacant metal orbital.\nD. The metal–carbon π bond forms by donation from a filled metal d orbital to a vacant π* orbital of CO.",
       "options": [
         {
           "key": "A",
@@ -1495,7 +1559,9 @@
           "text": "A and D only"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1,
+      "optionLayout": "stacked"
     },
     {
       "id": "Q62",
@@ -1503,7 +1569,7 @@
       "questionNumber": 62,
       "sourcePage": 11,
       "type": "mcq",
-      "text": "Statement I: Each electron in e_g orbitals destabilizes them by +0.6Δ₀ and each t₂g electron stabilizes them by −0.4Δ₀ in an octahedral field. Statement II: In a complex, ligands remove the degeneracy of d orbitals according to crystal field theory.",
+      "text": "Statement I: Each electron in e_g orbitals destabilizes them by +0.6Δ₀ and each t₂g electron stabilizes them by −0.4Δ₀ in an octahedral field.\nStatement II: In a complex, ligands remove the degeneracy of d orbitals according to crystal field theory.",
       "options": [
         {
           "key": "A",
@@ -1522,7 +1588,9 @@
           "text": "I incorrect, II correct"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 0,
+      "optionLayout": "stacked"
     },
     {
       "id": "Q63",
@@ -1530,7 +1598,7 @@
       "questionNumber": 63,
       "sourcePage": 12,
       "type": "mcq",
-      "text": "Statement I: By inductive effect, alkyl carbanion stability is CH₃⁻ > CH₃CH₂⁻ > (CH₃)₂CH⁻ > (CH₃)₃C⁻. Statement II: Allyl and benzyl carbanions are stabilized by inductive effect, not resonance. Choose the correct combination.",
+      "text": "Statement I: By inductive effect, alkyl carbanion stability is CH₃⁻ > CH₃CH₂⁻ > (CH₃)₂CH⁻ > (CH₃)₃C⁻.\nStatement II: Allyl and benzyl carbanions are stabilized by inductive effect, not resonance.\nChoose the correct combination.",
       "options": [
         {
           "key": "A",
@@ -1549,7 +1617,9 @@
           "text": "I incorrect, II correct"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 2,
+      "optionLayout": "stacked"
     },
     {
       "id": "Q64",
@@ -1557,7 +1627,7 @@
       "questionNumber": 64,
       "sourcePage": 12,
       "type": "mcq",
-      "text": "P is a hydrocarbon C₈H₁₄. Ozonolysis gives Q; Q under alkali reflux gives R; R with I₂/NaOH gives a yellow precipitate. Acidification gives S, a cyclopentane bearing adjacent exocyclic =CH−CH₃ and −COOH groups. Choose the structure of P. The supplied question-paper copy omits the four structure diagrams for this question.",
+      "text": "P is a hydrocarbon C₈H₁₄. Ozonolysis gives Q; Q under alkali reflux gives R; R with I₂/NaOH gives a yellow precipitate. Acidification gives S, a cyclopentane bearing adjacent exocyclic =CH−CH₃ and −COOH groups. Choose the structure of P.",
       "unavailable": true,
       "missingNote": "This question is incomplete in the supplied PDF: its four structure diagrams are missing. It is disabled and excluded from attempts.",
       "options": [
@@ -1578,7 +1648,10 @@
           "text": "D"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": [
+        3
+      ]
     },
     {
       "id": "Q65",
@@ -1605,7 +1678,8 @@
           "text": "B and D only"
         }
       ],
-      "image": "/questions/jee-main-2026/q065.png"
+      "image": "/questions/jee-main-2026/q065.png",
+      "acceptedOptionIndexes": 1
     },
     {
       "id": "Q66",
@@ -1632,7 +1706,8 @@
           "text": "D and E only"
         }
       ],
-      "image": "/questions/jee-main-2026/q066.png"
+      "image": "/questions/jee-main-2026/q066.png",
+      "acceptedOptionIndexes": 3
     },
     {
       "id": "Q67",
@@ -1659,7 +1734,8 @@
           "text": "D: conc. H₂SO₄ or H₃PO₄; E: CH₂=CH−CH=CH₂"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 0
     },
     {
       "id": "Q68",
@@ -1686,7 +1762,9 @@
           "text": "A and B only"
         }
       ],
-      "image": "/questions/jee-main-2026/q068.png"
+      "image": "/questions/jee-main-2026/q068.png",
+      "acceptedOptionIndexes": 2,
+      "optionLayout": "stacked"
     },
     {
       "id": "Q69",
@@ -1694,7 +1772,7 @@
       "questionNumber": 69,
       "sourcePage": 13,
       "type": "mcq",
-      "text": "Identify the correct statements: A. Glucose exists in two anomeric forms. B. Anomers differ at C−1 in cyclic hemiacetal. C. Melting point of α-anomer exceeds β-anomer. D. Specific rotations are +19° for α and +112° for β. E. α and β anomers are prepared by crystallizing saturated glucose solutions at 303 K and 371 K respectively.",
+      "text": "Identify the correct statements:\nA. Glucose exists in two anomeric forms.\nB. Anomers differ at C−1 in cyclic hemiacetal.\nC. Melting point of α-anomer exceeds β-anomer.\nD. Specific rotations are +19° for α and +112° for β.\nE. α and β anomers are prepared by crystallizing saturated glucose solutions at 303 K and 371 K respectively.",
       "options": [
         {
           "key": "A",
@@ -1713,7 +1791,9 @@
           "text": "A, B and E only"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 3,
+      "optionLayout": "stacked"
     },
     {
       "id": "Q70",
@@ -1721,7 +1801,7 @@
       "questionNumber": 70,
       "sourcePage": 13,
       "type": "mcq",
-      "text": "Statement I: Sodium dichromate and potassium dichromate are primary standards in titrimetric analysis. Statement II: Phenolphthalein is a weak base and therefore dissociates in acidic medium. Choose the correct combination.",
+      "text": "Statement I: Sodium dichromate and potassium dichromate are primary standards in titrimetric analysis.\nStatement II: Phenolphthalein is a weak base and therefore dissociates in acidic medium.\nChoose the correct combination.",
       "options": [
         {
           "key": "A",
@@ -1740,7 +1820,9 @@
           "text": "I false, II true"
         }
       ],
-      "image": ""
+      "image": "",
+      "acceptedOptionIndexes": 1,
+      "optionLayout": "stacked"
     },
     {
       "id": "Q71",
@@ -1750,7 +1832,8 @@
       "type": "numeric",
       "text": "Among BrF₅, XeF₅⁻, BF₄⁻, ICl₄⁻, XeF₄, SF₄, NH₄⁺, ClF₃, XeF₂ and ICl₂⁻, how many species have an sp³d hybridized central atom?",
       "options": [],
-      "image": ""
+      "image": "",
+      "correctValue": "4"
     },
     {
       "id": "Q72",
@@ -1760,7 +1843,11 @@
       "type": "numeric",
       "text": "In Carius estimation, 0.2 g of a substance gives 0.6 g BaSO₄. Find the percentage of sulphur. (Molar masses: S=32, BaSO₄=231 g mol⁻¹.)",
       "options": [],
-      "image": ""
+      "image": "",
+      "acceptedValues": [
+        "41",
+        "42"
+      ]
     },
     {
       "id": "Q73",
@@ -1770,7 +1857,8 @@
       "type": "numeric",
       "text": "One mole of phenol reacts with dilute HNO₃ at 298 K to give a mixture of products. Steam distillation separates the less volatile compound X. Find the percentage increase in oxygen in X relative to phenol, in ___×10⁻¹%. (Atomic masses H=1,C=12,N=14,O=16.)",
       "options": [],
-      "image": ""
+      "image": "",
+      "correctValue": "175"
     },
     {
       "id": "Q74",
@@ -1780,7 +1868,8 @@
       "type": "numeric",
       "text": "For A(g)⇌B(g)+C(g), the table gives (1/T, log₁₀Kₚ): (0.05,3.5), (0.06,2.5), (0.07,1.5). Find |ΔH°ᵣ/R| from the data (nearest integer).",
       "options": [],
-      "image": ""
+      "image": "",
+      "correctValue": "230"
     },
     {
       "id": "Q75",
@@ -1790,7 +1879,9 @@
       "type": "numeric",
       "text": "The half-life of a first-order reaction is 6.93 minutes. Find the time for 99% completion (log 2=0.3010).",
       "options": [],
-      "image": ""
+      "image": "",
+      "correctValue": "46"
     }
-  ]
+  ],
+  "answerKeySource": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260420409057044.pdf#page=14"
 }

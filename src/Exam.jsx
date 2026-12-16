@@ -1,6 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import './Exam.css'
 import { jeeMainPaper } from './jeeMain2025Paper'
+import ExamResults from './ExamResults'
+
+function isQuestionResponseCorrect(question, response) {
+  if (response === undefined || response === '') return false
+  const responseText = String(response).trim()
+  if (question.type === 'mcq') return question.acceptedOptionIndexes.includes(response)
+  if (question.correctValueRule === 'nonnegative-integer') return /^(0|[1-9]\d*)$/.test(responseText)
+  return question.acceptedValues?.includes(responseText) ?? responseText === String(question.correctValue)
+}
 
 function Exam({ onExit, paper = jeeMainPaper }) {
   const sectionNames = paper.sections.map((section) => section.name)
@@ -34,11 +43,12 @@ function Exam({ onExit, paper = jeeMainPaper }) {
 
   const resultStats = useMemo(() => {
     const attempted = Object.values(answers).filter((response) => response !== undefined && response !== '').length
-    const result = { score: 0, correct: 0, incorrect: 0, attempted, unattempted: 0, bySubject: {} }
+    const result = { score: 0, correct: 0, incorrect: 0, attempted, unattempted: 0, excluded: 0, maximumScore: paper.totalMarks, bySubject: {} }
     if (paper.hasAnswerKey === false) { result.unattempted = paper.questionCount - attempted; return result }
     paper.sections.forEach((testSection, sectionIndex) => {
       result.bySubject[testSection.subject] ??= { score: 0, correct: 0, incorrect: 0, unattempted: 0 }
       testSection.questions.forEach((testQuestion, questionIndex) => {
+        if (testQuestion.unavailable) { result.excluded += 1; return }
         const response = answers[`${sectionIndex}-${questionIndex}`]
         const subject = result.bySubject[testSection.subject]
         if (response === undefined || response === '') {
@@ -46,9 +56,7 @@ function Exam({ onExit, paper = jeeMainPaper }) {
           subject.unattempted += 1
           return
         }
-        const correct = testQuestion.type === 'mcq'
-          ? testQuestion.acceptedOptionIndexes.includes(response)
-          : String(response).trim() === testQuestion.correctValue
+        const correct = isQuestionResponseCorrect(testQuestion, response)
         if (correct) {
           result.score += 4
           result.correct += 1
@@ -62,6 +70,7 @@ function Exam({ onExit, paper = jeeMainPaper }) {
         }
       })
     })
+    result.maximumScore = (paper.questionCount - result.excluded) * 4
     return result
   }, [answers, paper])
 
@@ -127,9 +136,10 @@ function Exam({ onExit, paper = jeeMainPaper }) {
         <span className="instructions-eyebrow">PLEASE READ BEFORE YOU BEGIN</span>
         <h1>Test day instructions</h1>
         <p className="instructions-lead">Take a moment to understand the test format and controls before starting {paper.title}.</p>
-        <div className="instruction-summary"><div><b>{String(Math.floor(paper.durationSeconds / 3600)).padStart(2, '0')}:{String(Math.floor((paper.durationSeconds % 3600) / 60)).padStart(2, '0')} hours</b><span>Test duration</span></div><div><b>{paper.questionCount} questions</b><span>Full pattern · 25 per subject</span></div><div><b>{paper.totalMarks} marks</b><span>Maximum score</span></div></div>
+        <div className="instruction-summary"><div><b>{String(Math.floor(paper.durationSeconds / 3600)).padStart(2, '0')}:{String(Math.floor((paper.durationSeconds % 3600) / 60)).padStart(2, '0')} hours</b><span>Test duration</span></div><div><b>{paper.questionCount} questions</b><span>Full pattern · 25 per subject</span></div><div><b>{paper.totalMarks} marks</b><span>Maximum score{paper.excludedQuestionCount ? ` · ${paper.excludedQuestionCount} incomplete question excluded` : ''}</span></div></div>
         <ol className="instruction-list">
-          <li><b>Question pattern</b><span>Physics, Chemistry and Mathematics each have Section A (20 MCQs) and Section B (5 numerical value questions). All questions are compulsory.</span></li>
+          <li><b>Question pattern</b><span>Physics, Chemistry and Mathematics each have Section A (20 MCQs) and Section B (5 numerical value questions). All available questions are compulsory.</span></li>
+          {paper.excludedQuestionCount > 0 && <li><b>Incomplete source question</b><span>{paper.excludedQuestionCount} question has missing content in the supplied PDF, so it is disabled and removed from the score.</span></li>}
           <li><b>{paper.hasAnswerKey === false ? 'Scoring' : 'Marking scheme'}</b><span>{paper.hasAnswerKey === false ? 'Responses are recorded for practice only. Scoring is disabled because this paper has no verified answer key.' : 'Each correct answer gets +4 marks. Each incorrect answer gets −1 mark. An unanswered question gets 0 marks. Negative marking applies in both sections.'}</span></li>
           <li><b>Answering questions</b><span>Choose an option by clicking it with your mouse. For numerical questions, use only the on-screen keypad. Use the question palette to move between questions.</span></li>
           <li><b>Review and submission</b><span>Use “Mark for Review &amp; Next” to revisit a question later. Submit the test when you are ready; you will be asked to confirm once more.</span></li>
@@ -159,12 +169,26 @@ function Exam({ onExit, paper = jeeMainPaper }) {
           <div className="exam-question-card">
             <div className="exam-question-heading"><span>Question No. {question + 1}</span><span className="question-down-icon">↓</span></div>
             <div className="exam-question-content">
-              <div className="question-subject-select">{sectionShort[section]} ({section % 2 === 0 ? 'MCQ' : 'Numerical'}) (Maximum Marks: {section % 2 === 0 ? '80' : '20'})<span>⌄</span></div>
+              <div className="question-subject-select">{sectionShort[section]} ({section % 2 === 0 ? 'MCQ' : 'Numerical'}) (Maximum Marks: {paper.sections[section].questions.filter((item) => !item.unavailable).length * 4})<span>⌄</span></div>
               <div className="paper-source-meta">Question {current.sourceQuestionNumber ?? question + 1}</div>
               {(missingPdfPages.has(current.pdfPage) || current.unavailable) && <div className="paper-missing-note">{current.missingNote || 'This page is blank in the supplied PDF. The question itself is missing from this copy.'}</div>}
               {current.text && <p className="question-prompt">{current.text}</p>}
               {current.image && <img className="question-figure" src={current.image} alt={`Diagram for question ${current.sourceQuestionNumber ?? question + 1}`} />}
-              {current.type === 'mcq' ? <div className={`answer-list paper-answer-list${current.unavailable ? ' answer-list-disabled' : ''}`} role="radiogroup" aria-label="Choose an answer">{(current.options?.length ? current.options : ['A', 'B', 'C', 'D'].map((key) => ({ key, text: `Option ${key}` }))).map((option, index) => <button key={option.key} tabIndex={-1} disabled={current.unavailable} className={`answer-choice ${answers[key] === index ? 'answer-selected' : ''}`} role="radio" aria-checked={answers[key] === index} onKeyDown={(event) => { if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', ' '].includes(event.key)) event.preventDefault() }} onClick={() => updateAnswer(index)}><span className="choice-radio" /><span className="answer-choice-label"><b>{option.key}.</b> {option.text}</span></button>)}</div> : <div className="numeric-answer"><label htmlFor="numeric-response">Enter your answer</label><input id="numeric-response" type="text" inputMode="none" readOnly value={answers[key] ?? ''} placeholder="Use the keypad below" /><div className="numeric-keypad" aria-label="Numerical answer keypad">{['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0'].map((digit) => <button type="button" key={digit} onClick={() => addNumericCharacter(digit)}>{digit === '.' ? 'Point ·' : digit}</button>)}<button type="button" className="keypad-backspace" onClick={removeNumericCharacter} aria-label="Backspace">⌫</button><button type="button" className="keypad-clear" onClick={clearAnswer}>Clear</button></div></div>}
+              {current.type === 'mcq' && !current.unavailable ? (
+                <div className={`answer-list paper-answer-list ${current.optionLayout === 'stacked' ? 'paper-answer-list-stacked' : ''}`} role="radiogroup" aria-label="Choose an answer">
+                  {(current.options?.length ? current.options : ['A', 'B', 'C', 'D'].map((key) => ({ key, text: `Option ${key}` }))).map((option, index) => (
+                    <button key={option.key} tabIndex={-1} className={`answer-choice ${answers[key] === index ? 'answer-selected' : ''}`} role="radio" aria-checked={answers[key] === index} onKeyDown={(event) => { if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', ' '].includes(event.key)) event.preventDefault() }} onClick={() => updateAnswer(index)}>
+                      <span className="choice-radio" /><span className="answer-choice-label"><b>{option.key}.</b> {option.text}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : current.type === 'numeric' ? (
+                <div className="numeric-answer">
+                  <label htmlFor="numeric-response">Enter your answer</label>
+                  <input id="numeric-response" type="text" inputMode="none" readOnly value={answers[key] ?? ''} placeholder="Use the keypad below" />
+                  <div className="numeric-keypad" aria-label="Numerical answer keypad">{['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0'].map((digit) => <button type="button" key={digit} onClick={() => addNumericCharacter(digit)}>{digit === '.' ? 'Point ·' : digit}</button>)}<button type="button" className="keypad-backspace" onClick={removeNumericCharacter} aria-label="Backspace">⌫</button><button type="button" className="keypad-clear" onClick={clearAnswer}>Clear</button></div>
+                </div>
+              ) : null}
 
             </div>
           </div>
@@ -182,8 +206,8 @@ function Exam({ onExit, paper = jeeMainPaper }) {
         </aside>
       </main>
 
-      {showSubmit && <div className="submit-overlay" role="presentation"><div className="submit-dialog" role="dialog" aria-modal="true" aria-labelledby="submit-title"><button className="dialog-close" onClick={() => setShowSubmit(false)} aria-label="Close">×</button><span className="dialog-icon">?</span><h2 id="submit-title">Submit your test?</h2><p>You have answered {answeredCount} questions. You can still return to the paper before submitting.</p><div className="dialog-stats"><span><b>{answeredCount}</b> Answered</span><span><b>{paper.questionCount - answeredCount}</b> Remaining</span></div><div className="dialog-actions"><button onClick={() => setShowSubmit(false)}>Review test</button><button onClick={submit}>Submit test</button></div></div></div>}
-      {submitted && <div className="submit-overlay"><div className="submit-dialog result-dialog" role="dialog" aria-modal="true"><span className="result-check">✓</span><span className="result-eyebrow">PRACTICE SESSION COMPLETE</span><h2>Test submitted</h2>{paper.hasAnswerKey === false ? <><p>This paper has no verified answer key, so a score has not been calculated.</p><div className="score-card"><span>Questions answered</span><b>{resultStats.attempted} <small>/ {paper.questionCount}</small></b><span>{resultStats.unattempted} unattempted · Attempt-only practice</span></div></> : <><p>Score is calculated against the configured answer key: +4 correct, −1 incorrect, 0 unanswered.</p><div className="score-card"><span>Total score</span><b>{resultStats.score} <small>/ {paper.totalMarks}</small></b><span>{resultStats.correct} correct · {resultStats.incorrect} incorrect · {resultStats.unattempted} unattempted</span></div><div className="subject-results">{Object.entries(resultStats.bySubject).map(([subject, stats]) => <div key={subject}><b>{subject}</b><span>{stats.score} marks</span><small>{stats.correct} correct · {stats.incorrect} incorrect · {stats.unattempted} unattempted</small></div>)}</div></>}<button className="result-home-button" onClick={leaveExam}>Back to home</button></div></div>}
+      {showSubmit && <div className="submit-overlay" role="presentation"><div className="submit-dialog" role="dialog" aria-modal="true" aria-labelledby="submit-title"><button className="dialog-close" onClick={() => setShowSubmit(false)} aria-label="Close">×</button><span className="dialog-icon">?</span><h2 id="submit-title">Submit your test?</h2><p>You have answered {answeredCount} questions. You can still return to the paper before submitting.</p><div className="dialog-stats"><span><b>{answeredCount}</b> Answered</span><span><b>{resultStats.unattempted}</b> Remaining</span></div><div className="dialog-actions"><button onClick={() => setShowSubmit(false)}>Review test</button><button onClick={submit}>Submit test</button></div></div></div>}
+      {submitted && <ExamResults paper={paper} answers={answers} resultStats={resultStats} onExit={leaveExam} />}
     </div>
   )
 }
