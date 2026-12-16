@@ -68,3 +68,6 @@ h1 em,h2 em { color:#73907b; font-family:'Playfair Display',Georgia,serif; font-
   .trust-strip span { font-size:9px; }
   .test-card>p,.test-card-meta,.steps-list p,.about-copy p { font-size:11px; }
 }
+
+.nav .nav-admin{padding:11px 14px;border:1px solid #cbd7c8;border-radius:3px;background:transparent;color:#315d42;font-size:12px;font-weight:600;cursor:pointer}.nav .nav-admin:hover{background:#f1f5ed}
+@media(max-width:650px){.nav .nav-admin{text-align:left;margin-top:5px;padding:13px 4px;border:0;background:transparent}}
