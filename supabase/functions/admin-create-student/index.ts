@@ -25,12 +25,16 @@ Deno.serve(async (req) => {
       auth: { persistSession: false, autoRefreshToken: false },
     })
     const { data: callerData, error: callerError } = await callerClient.auth.getUser()
-    if (callerError || !callerData.user) return json({ error: 'Admin sign-in is required.' }, 401)
+    if (callerError || !callerData.user) {
+      console.warn('admin-create-student: caller authentication failed:', callerError?.message || 'No user returned')
+      return json({ error: 'Admin sign-in is required.' }, 401)
+    }
 
     const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } })
     const { data: callerProfile, error: roleError } = await admin
       .from('profiles').select('role').eq('id', callerData.user.id).maybeSingle()
     if (roleError || callerProfile?.role !== 'admin') {
+      console.warn('admin-create-student: admin role check failed:', roleError?.message || 'Caller profile role is not admin')
       return json({ error: 'Only an authorized admin can create student accounts.' }, 403)
     }
 
@@ -62,7 +66,8 @@ Deno.serve(async (req) => {
     }
 
     return json({ student: profile })
-  } catch {
-    return json({ error: 'Unable to create student. Please check the details and try again.' }, 400)
+  } catch (error) {
+    console.error('admin-create-student: unexpected failure:', error instanceof Error ? error.message : String(error))
+    return json({ error: 'Unable to create student. Please check the details and try again.' }, 500)
   }
 })
