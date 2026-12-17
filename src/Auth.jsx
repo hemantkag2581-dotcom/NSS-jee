@@ -37,7 +37,7 @@ function Auth({ onAuthenticated }) {
         })
         if (error) throw error
         if (data.session) onAuthenticated(data.session)
-        else setMessage('Registration successful. Verify your email; your NSS Student ID will be generated automatically.')
+        else setMessage('Registration successful. Verify your email, then sign in once with your registered email to see your NSS Student ID. Use that ID for future logins.')
       } else if (role === 'student') {
         const { data, error } = await supabase.functions.invoke('student-login', {
           body: { studentCode: studentCode.trim().toUpperCase(), password },
@@ -74,7 +74,7 @@ function Auth({ onAuthenticated }) {
     <form onSubmit={submit} className="auth-form">
       {mode === 'signup' && <label>Full name<input required value={name} onChange={e=>setName(e.target.value)} autoComplete="name" /></label>}
       {role === 'student' && mode === 'login'
-        ? <label>NSS Student ID<input required value={studentCode} onChange={e=>setStudentCode(e.target.value.toUpperCase())} placeholder="NSS26-00001" autoCapitalize="characters" autoComplete="username" /></label>
+        ? <label>NSS Student ID / first-login email<input required value={studentCode} onChange={e=>setStudentCode(e.target.value.toUpperCase())} placeholder="NSS26-00001 or registered email" autoCapitalize="characters" autoComplete="username" /></label>
         : <label>Email address<input required type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" /></label>}
       <label>Password<input required type="password" minLength="8" value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} /></label>
       <button className="auth-submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'login' ? `Sign in as ${role}` : 'Create student account'}</button>
