@@ -15,8 +15,16 @@ Deno.serve(async (req) => {
 
   try {
     const { studentCode, password } = await req.json()
-    if (typeof studentCode !== 'string' || !/^NSS\d{2}-\d{5}$/.test(studentCode.trim().toUpperCase())) {
-      return json({ error: 'Enter a valid NSS Student ID.' }, 400)
+    if (typeof studentCode !== 'string' || studentCode.trim().length < 3 || studentCode.trim().length > 254) {
+      return json({ error: 'Enter your NSS Student ID or registered email.' }, 400)
+    }
+    const loginId = studentCode.trim()
+    const isEmail = loginId.includes('@')
+    if (isEmail && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(loginId)) {
+      return json({ error: 'Invalid Student ID or password.' }, 401)
+    }
+    if (!isEmail && !/^NSS\\d{2}-\\d{5}$/i.test(loginId)) {
+      return json({ error: 'Invalid Student ID or password.' }, 401)
     }
     if (typeof password !== 'string' || password.length < 8) {
       return json({ error: 'Invalid Student ID or password.' }, 400)
@@ -27,7 +35,7 @@ Deno.serve(async (req) => {
     const anonKey = Deno.env.get('SUPABASE_ANON_KEY')!
     const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } })
     const { data: profile, error: profileError } = await admin
-      .from('profiles').select('id,role').or(studentCode.includes('@') ? `contact_email.eq.${studentCode.trim().toLowerCase()}` : `student_code.eq.${studentCode.trim().toUpperCase()}`).maybeSingle()
+      .from('profiles').select('id,role').eq(isEmail ? 'contact_email' : 'student_code', isEmail ? loginId.toLowerCase() : loginId.toUpperCase()).maybeSingle()
 
     if (profileError || !profile || profile.role !== 'student') {
       return json({ error: 'Invalid Student ID or password.' }, 401)
