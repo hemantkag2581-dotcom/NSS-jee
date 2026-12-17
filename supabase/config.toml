@@ -1,2 +1,5 @@
 [functions.student-login]
 verify_jwt = false
+
+[functions.admin-create-student]
+verify_jwt = true
