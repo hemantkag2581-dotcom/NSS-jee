@@ -66,7 +66,23 @@ function Admin({ onExit }) {
       setNotice('Student created: ' + data.student.student_code + '. Share the ID and password manually in your WhatsApp group.')
       setStudentForm({ fullName: '', password: '' })
       await loadStudents()
-    } catch (error) { setNotice(error.message || 'Unable to create student.') }
+    } catch (error) {
+      let message = error?.message || 'Unable to create student.'
+      // Supabase FunctionsHttpError keeps the server response in error.context.
+      try {
+        const response = error?.context
+        if (response && typeof response.clone === 'function') {
+          const payload = await response.clone().json()
+          if (payload?.error) message = payload.error
+        } else if (response && typeof response.json === 'function') {
+          const payload = await response.json()
+          if (payload?.error) message = payload.error
+        }
+      } catch {
+        // Keep the original SDK error message when no JSON body is available.
+      }
+      setNotice(message)
+    }
     finally { setStudentBusy(false) }
   }
   const filtered = useMemo(() => questions.filter((q) => [q.statement, q.subject, q.chapter, q.topic].join(' ').toLowerCase().includes(search.toLowerCase())), [questions, search])
