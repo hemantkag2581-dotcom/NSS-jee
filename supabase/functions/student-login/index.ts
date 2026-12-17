@@ -20,10 +20,10 @@ Deno.serve(async (req) => {
     }
     const loginId = studentCode.trim()
     const isEmail = loginId.includes('@')
-    if (isEmail && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(loginId)) {
+    if (isEmail && !/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(loginId)) {
       return json({ error: 'Invalid Student ID or password.' }, 401)
     }
-    if (!isEmail && !/^NSS\\d{2}-\\d{5}$/i.test(loginId)) {
+    if (!isEmail && !/^NSS\d{2}-\d{5}$/i.test(loginId)) {
       return json({ error: 'Invalid Student ID or password.' }, 401)
     }
     if (typeof password !== 'string' || password.length < 8) {
