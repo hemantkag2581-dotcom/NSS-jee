@@ -27,7 +27,7 @@ Deno.serve(async (req) => {
     const anonKey = Deno.env.get('SUPABASE_ANON_KEY')!
     const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } })
     const { data: profile, error: profileError } = await admin
-      .from('profiles').select('id,role').eq('student_code', studentCode.trim().toUpperCase()).maybeSingle()
+      .from('profiles').select('id,role').or(studentCode.includes('@') ? `contact_email.eq.${studentCode.trim().toLowerCase()}` : `student_code.eq.${studentCode.trim().toUpperCase()}`).maybeSingle()
 
     if (profileError || !profile || profile.role !== 'student') {
       return json({ error: 'Invalid Student ID or password.' }, 401)
