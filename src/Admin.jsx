@@ -58,7 +58,7 @@ function Admin({ onExit }) {
     persistQuestions(editingId ? questions.map((q) => q.id === editingId ? nextQuestion : q) : [...questions, nextQuestion])
     setForm(blank); setEditingId(null); setNotice(editingId ? 'Question updated.' : 'Question saved on this device.')
   }
-  const editQuestion = (q) => { setForm({ ...blank, ...q }); setEditingId(q.id); setTab('questions'); window.scrollTo({ top: 0, behavior: 'smooth' }) }
+  const editQuestion = (q) => { setForm({ ...blank, ...q, type: q.type === 'MCQ' ? 'Single Correct' : q.type, correctAnswers: q.correctAnswers?.length ? q.correctAnswers : [q.correctAnswer || 'A'] }); setEditingId(q.id); setTab('questions'); window.scrollTo({ top: 0, behavior: 'smooth' }) }
   const removeQuestion = (id) => { if (window.confirm('Delete this question?')) persistQuestions(questions.filter((q) => q.id !== id)) }
   const importCSV = async (event) => {
     const file = event.target.files?.[0]; if (!file) return
@@ -69,7 +69,7 @@ function Admin({ onExit }) {
     if (!required.every((name) => index[name] !== undefined)) { setNotice('CSV headers are missing. Download the template and use its column names.'); event.target.value = ''; return }
     const imported = rows.map((r) => {
       const get = (name, fallback = '') => r[index[name]] ?? fallback
-      return { ...blank, subject: get('subject','Physics'), chapter: get('chapter'), topic: get('topic'), difficulty: get('difficulty','Medium'), type: get('type','Single Correct'), statement: get('statement'), passage: get('passage'), passageGroup: get('passageGroup'), options: ['A','B','C','D'].map((letter) => get('option'+letter)), correctAnswer: get('correctAnswer','A').toUpperCase(), correctAnswers: get('correctAnswers','A').split(/[;| ]+/).filter(Boolean), matrixRows: get('matrixRows'), matrixAnswers: get('matrixAnswers'), marks: Number(get('marks',4)), negativeMarks: Number(get('negativeMarks',1)), partialMarks: Number(get('partialMarks',0)), solution: get('solution'), imageUrl: get('imageUrl'), id: crypto.randomUUID?.() ?? String(Date.now()+Math.random()) }
+      return { ...blank, subject: get('subject','Physics'), chapter: get('chapter'), topic: get('topic'), difficulty: get('difficulty','Medium'), type: ({ MCQ: 'Single Correct', NUMERICAL: 'Numerical', 'MULTIPLE CORRECT': 'Multiple Correct', 'MATRIX MATCH': 'Matrix Match' }[get('type','Single Correct').toUpperCase()] || get('type','Single Correct')), statement: get('statement'), passage: get('passage'), passageGroup: get('passageGroup'), options: ['A','B','C','D'].map((letter) => get('option'+letter)), correctAnswer: get('correctAnswer','A').toUpperCase(), correctAnswers: get('correctAnswers','A').split(/[;| ]+/).filter(Boolean), matrixRows: get('matrixRows'), matrixAnswers: get('matrixAnswers'), marks: Number(get('marks',4)), negativeMarks: Number(get('negativeMarks',1)), partialMarks: Number(get('partialMarks',0)), solution: get('solution'), imageUrl: get('imageUrl'), id: crypto.randomUUID?.() ?? String(Date.now()+Math.random()) }
     }).filter((q) => q.statement.trim() && q.chapter.trim())
     persistQuestions([...questions, ...imported]); setNotice(`Imported ${imported.length} questions. Check each question and answer before publishing a test.`); event.target.value = ''
   }
