@@ -59,7 +59,7 @@ function App() {
           <a href="#how-it-works" onClick={closeMenu}>How it works</a>
           <a href="#mentorship" onClick={closeMenu}>Mentorship</a>
           <a href="#about" onClick={closeMenu}>About us</a>
-          {authSession ? <button className="nav-admin" type="button" onClick={signOut}>Sign out · {userProfile?.full_name || 'Account'}</button> : <><button className="nav-admin" type="button" onClick={() => { closeMenu(); setAdminOpen(true) }}>Admin login</button><button className="nav-admin" type="button" onClick={() => { closeMenu(); setAuthRequired(true) }}>Student login</button></>}
+          {authSession ? <button className="nav-admin" type="button" onClick={signOut}>{userProfile?.student_code ? `${userProfile.student_code} · ` : ''}Sign out</button> : <><button className="nav-admin" type="button" onClick={() => { closeMenu(); setAdminOpen(true) }}>Admin login</button><button className="nav-admin" type="button" onClick={() => { closeMenu(); setAuthRequired(true) }}>Student login</button></>}
           <a className="nav-cta" href="#tests" onClick={closeMenu}>Explore tests <Arrow diagonal /></a>
         </nav>
       </header>
