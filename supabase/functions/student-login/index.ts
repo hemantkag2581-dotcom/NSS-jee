@@ -19,8 +19,8 @@ Deno.serve(async (req) => {
       return json({ error: 'Enter your NSS Student ID.' }, 400)
     }
     const loginId = studentCode.trim().toUpperCase()
-    const isLegacyId = /^NSS\\d{2}-\\d{5}$/.test(loginId)
-    const isNewId = /^NSS\\d{4}\\d{3,}$/.test(loginId)
+    const isLegacyId = /^NSS\d{2}-\d{5}$/.test(loginId)
+    const isNewId = /^NSS\d{4}\d{3,}$/.test(loginId)
     if (!isLegacyId && !isNewId) return json({ error: 'Invalid Student ID or password.' }, 401)
 
     if (typeof password !== 'string' || password.length < 8) {
