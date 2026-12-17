@@ -41,8 +41,8 @@ for each row execute procedure public.assign_student_code();
 
 -- Backfill IDs for student profiles created before this migration.
 update public.profiles
-set student_code = 'NSS26-' || lpad(nextval('public.student_code_seq')::text, 5, '0')
-where role = 'student' and student_code is null;
+set student_code = 'NSS' || to_char(current_date, 'YY') || '-' || lpad(nextval('public.student_code_seq')::text, 5, '0')
+where role = 'student' and student_code is null;\n\nupdate public.profiles p set contact_email = lower(u.email) from auth.users u where p.id = u.id and p.contact_email is null;
 
 -- Prevent students from changing their own role, NSS ID, or login email.
 revoke update on public.profiles from authenticated;
