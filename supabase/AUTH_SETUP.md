@@ -1,44 +1,42 @@
 # NSS JEE authentication setup
 
-Apply these steps once for the Supabase project connected to this repository.
+Apply the steps below to the Supabase project connected to this repository.
 
-## 1. Configure the frontend
+## 1. Frontend configuration
 
-Copy `.env.example` to `.env.local` and set:
+Set these values in the root `.env.local` file:
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_PUBLISHABLE_KEY`
 
-Never put the Supabase service-role key in a `VITE_*` variable or browser code.
+Never put the Supabase service-role key in a `VITE_*` variable, browser code, or GitHub.
 
-## 2. Apply database migrations
+## 2. Database migrations
 
-Run the SQL files in order in Supabase SQL Editor:
+For a fresh project, run these SQL files in order in Supabase SQL Editor:
 1. `supabase/migrations/0001_initial_schema.sql`
 2. `supabase/migrations/0002_auth_student_ids.sql`
+3. `supabase/migrations/0003_admin_student_accounts.sql`
 
-The second migration creates student IDs such as `NSS26-00001` (year prefix changes automatically), stores a contact-email lookup, and prevents students from changing their role or student ID.
+If migrations 0001 and 0002 were already applied, run only 0003 now. It changes the format for newly created student IDs to `NSS2026001`, `NSS2026002`, etc. Existing IDs such as `NSS26-00001` remain valid.
 
-## 3. Deploy the Student ID login function
+## 3. Deploy Edge Functions
 
-Install and sign in to the Supabase CLI, link the existing Supabase project, then run:
+From the repository root, deploy both functions:
 
 ```sh
 supabase functions deploy student-login
+supabase functions deploy admin-create-student
 ```
 
-Set the Edge Function secrets through the Supabase project/CLI:
-- `SUPABASE_URL`
-- `SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY`
+The `student-login` function accepts student NSS IDs. The `admin-create-student` function requires a signed-in JWT and independently verifies that the caller has the admin role before creating an account.
 
-The service-role key is server-only. Do not add it to frontend environment variables, source files, or GitHub.
+Supabase provides the standard `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` Edge Function environment variables. The service-role key must remain server-side only.
 
-## 4. Create the first Admin
+## 4. Create or retain an administrator
 
-1. Register the intended admin email through Supabase Auth (or invite it from the Supabase dashboard).
-2. Verify the email if email confirmation is enabled.
-3. Find the user's UUID in Supabase Authentication > Users.
-4. Run this in SQL Editor, replacing the placeholder with that exact UUID:
+1. Create/invite the admin account in Supabase Authentication.
+2. Find its user UUID in Authentication > Users.
+3. In SQL Editor, promote that exact user:
 
 ```sql
 update public.profiles
@@ -46,17 +44,20 @@ set role = 'admin'
 where id = '<AUTH_USER_UUID>';
 ```
 
-Admin login uses that authorized email and password. Public registration can only create Student accounts.
+Admin login continues to use the admin email and password.
 
-## 5. Student registration and login
+## 5. Add students from Admin workspace
 
-Students register with name, email, and a password of at least 8 characters. If email confirmation is enabled, they verify their email and initially sign in with the registered email. The assigned NSS ID is shown in the signed-in navigation/profile; subsequent logins use that NSS ID and password.
+1. Sign in using the Admin tab.
+2. Open Students > Add a student.
+3. Enter the student's full name and set a password (at least 8 characters).
+4. The database assigns a unique serial NSS ID automatically.
+5. Share the ID and password manually with the student. The site does not email or display passwords after creation.
 
-## Current scope and remaining work
+Student accounts use a private internal Auth email address only because Supabase Auth requires an email identifier internally. Students never need that address; they sign in with NSS ID and password, and no verification email is sent for admin-created accounts.
 
-- Authentication UI and role checks are implemented.
-- Student ID assignment and lookup are implemented in the migration/Edge Function.
-- Admin question/test/resource data in the current Admin page is still browser-local storage, not yet synced to Supabase.
-- Admin-created tests are not yet published to the student exam engine.
-- JEE Advanced question rendering and its marking/evaluation engine still need implementation before Advanced papers can be taken as live exams.
-- Configure SMTP/email templates, password reset, rate limits, and production domain/CORS settings before public launch.
+## Current scope
+
+- Admin-created student accounts, serial IDs, student list, and NSS ID login are implemented in this branch.
+- Question bank, test drafts, resources, and student exam delivery are still browser-local / prototype features. They must be connected to Supabase and tested before live use.
+- JEE Advanced rendering, full marking/evaluation, attempt persistence, and published-paper delivery still require implementation.
