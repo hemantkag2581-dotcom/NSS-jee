@@ -53,7 +53,7 @@ function Auth({ onAuthenticated }) {
     finally { setBusy(false) }
   }
 
-  if (!isSupabaseConfigured) return <main className="auth-shell"><section className="auth-card"><a className="auth-brand" href="/">NSS JEE CELL <small>IIT ROORKEE</small></a><h1>Authentication setup needed</h1><p>Configure Supabase URL and publishable key in <code>.env.local</code>, then apply the SQL migrations and deploy the student-login Edge Function.</p></section></main>
+  if (!isSupabaseConfigured) return <main className="auth-shell"><section className="auth-card"><a className="auth-brand" href="/">NSS JEE CELL <small>IIT ROORKEE</small></a><h1>Authentication setup needed</h1><p>Configure Supabase URL and publishable key in <code>.env.local</code>, then apply the SQL migrations and deploy the required Edge Functions.</p></section></main>
 
   return <main className="auth-shell"><section className="auth-card">
     <a className="auth-brand" href="/">NSS JEE CELL <small>IIT ROORKEE</small></a>
