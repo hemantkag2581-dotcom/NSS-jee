@@ -58,7 +58,7 @@ function Auth({ onAuthenticated }) {
   return <main className="auth-shell"><section className="auth-card">
     <a className="auth-brand" href="/">NSS JEE CELL <small>IIT ROORKEE</small></a>
     <p className="auth-eyebrow">YOUR PREPARATION, YOUR PACE</p><h1>Welcome back.</h1>
-    <div className="auth-tabs"><button type="button" className={role === 'student' ? 'active' : ''} onClick={() => {setRole('student');setMode('login');setMessage('')}}>Student</button><button type="button" className={role === 'admin' ? 'active' : ''} onClick={() => {setRole('admin');setMode('login');setMessage('')}}>Admin</button></div>
+    <div className="auth-tabs"><button type="button" className={role === 'student' ? 'active' : ''} onClick={() => {setRole('student');setMessage('')}}>Student</button><button type="button" className={role === 'admin' ? 'active' : ''} onClick={() => {setRole('admin');setMessage('')}}>Admin</button></div>
     <form onSubmit={submit} className="auth-form">
       {role === 'student'
         ? <label>NSS Student ID<input required value={studentCode} onChange={e=>setStudentCode(e.target.value.toUpperCase())} placeholder="NSS2026001" autoCapitalize="characters" autoComplete="username" /></label>
