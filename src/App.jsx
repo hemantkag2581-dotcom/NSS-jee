@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import './App.css'
 import Exam from './Exam'
 import Admin from './Admin'
+import Auth from './Auth'
+import { supabase } from './lib/supabase'
 import { jeeMainPaper } from './jeeMain2025Paper'
 import { jeeMain2026Paper } from './jeeMain2026Paper'
 
@@ -19,11 +21,35 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [examPaper, setExamPaper] = useState(null)
   const [adminOpen, setAdminOpen] = useState(false)
+  const [authSession, setAuthSession] = useState(null)
+  const [userProfile, setUserProfile] = useState(null)
+  const [authRequired, setAuthRequired] = useState(false)
+
+  const acceptSession = useCallback((session) => { setAuthSession(session); setAuthRequired(false) }, [])
+  useEffect(() => {
+    if (!supabase) return undefined
+    let active = true
+    supabase.auth.getSession().then(({ data }) => { if (active && data.session) setAuthSession(data.session) })
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => { if (active) setAuthSession(session) })
+    return () => { active = false; listener.subscription.unsubscribe() }
+  }, [])
+  useEffect(() => {
+    let active = true
+    if (!authSession || !supabase) { setUserProfile(null); return undefined }
+    supabase.from('profiles').select('role,student_code,full_name').eq('id', authSession.user.id).single()
+      .then(({data,error}) => { if (active) setUserProfile(error ? null : data) })
+    return () => { active = false }
+  }, [authSession])
+
+  const signOut = async () => { if (supabase) await supabase.auth.signOut(); setAuthSession(null); setUserProfile(null); setAdminOpen(false); setAuthRequired(false) }
 
   const closeMenu = () => setMenuOpen(false)
 
+  if (authRequired || (adminOpen && !authSession)) return <Auth onAuthenticated={acceptSession} />
+  if (authSession && !userProfile) return <main className="auth-shell"><section className="auth-card"><h1>Loading your account…</h1><p>If this takes too long, check your Supabase profile setup or sign in again.</p><button className="auth-back" onClick={signOut}>Sign out</button></section></main>
+  if (adminOpen && userProfile?.role === 'admin') return <Admin onExit={() => setAdminOpen(false)} />
+  if (adminOpen && userProfile?.role !== 'admin') return <main className="auth-shell"><section className="auth-card"><h1>Admin access required</h1><p>This account is not authorized as an administrator.</p><button className="auth-submit" onClick={signOut}>Sign out</button></section></main>
   if (examPaper) return <Exam paper={examPaper} onExit={() => setExamPaper(null)} />
-  if (adminOpen) return <Admin onExit={() => setAdminOpen(false)} />
 
   return (
     <div className="site-shell">
@@ -40,7 +66,7 @@ function App() {
           <a href="#how-it-works" onClick={closeMenu}>How it works</a>
           <a href="#mentorship" onClick={closeMenu}>Mentorship</a>
           <a href="#about" onClick={closeMenu}>About us</a>
-          <button className="nav-admin" type="button" onClick={() => { closeMenu(); setAdminOpen(true) }}>Admin workspace</button>
+          {authSession ? <button className="nav-admin" type="button" onClick={signOut}>{userProfile?.student_code ? `${userProfile.student_code} · ` : ''}Sign out</button> : <><button className="nav-admin" type="button" onClick={() => { closeMenu(); setAdminOpen(true) }}>Admin login</button><button className="nav-admin" type="button" onClick={() => { closeMenu(); setAuthRequired(true) }}>Student login</button></>}
           <a className="nav-cta" href="#tests" onClick={closeMenu}>Explore tests <Arrow diagonal /></a>
         </nav>
       </header>
@@ -82,7 +108,7 @@ function App() {
             <div className="test-card-top"><span className="test-tag">{test.tag}</span><span className={test.paper ? 'status status-live' : 'status'}><i />{test.date}</span></div>
             <div className="test-number">0{index + 1}</div><h3>{test.title}</h3><p>{test.detail}</p>
             <div className="test-card-meta"><span>◷ &nbsp;{test.time}</span><span>▤ &nbsp;{test.questions}</span></div>
-            {test.paper ? <button className="test-link test-launch-link" onClick={() => setExamPaper(test.paper)}>{test.action} <Arrow /></button> : <a className="test-link test-link-muted" href="#how-it-works">{test.action} <Arrow /></a>}
+            {test.paper ? <button className="test-link test-launch-link" onClick={() => { if (!authSession) setAuthRequired(true); else if (userProfile?.role === 'student') setExamPaper(test.paper); else setAuthRequired(true) }}>{test.action} <Arrow /></button> : <a className="test-link test-link-muted" href="#how-it-works">{test.action} <Arrow /></a>}
           </article>)}</div>
           <p className="test-note"><span>✳</span> More test series are on the way. Keep checking back for new practice sets.</p>
         </section>
