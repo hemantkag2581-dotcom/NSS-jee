@@ -25,6 +25,11 @@ create trigger assign_student_code_before_insert
 before insert on public.profiles
 for each row execute procedure public.assign_student_code();
 
+-- Backfill IDs for student profiles created before this migration.
+update public.profiles
+set student_code = 'NSS26-' || lpad(nextval('public.student_code_seq')::text, 5, '0')
+where role = 'student' and student_code is null;
+
 -- New registrations are students only. Admin promotion is owner-only SQL:
 -- update public.profiles set role = 'admin' where id = '<AUTH_USER_UUID>';
 create policy "Students can update own basic profile"
