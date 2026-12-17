@@ -1,0 +1,35 @@
+-- NSS JEE authentication and student identity
+-- Apply after 0001_initial_schema.sql in Supabase SQL Editor.
+
+alter table public.profiles
+  add column if not exists student_code text unique;
+
+create sequence if not exists public.student_code_seq start 1;
+
+create or replace function public.assign_student_code()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.role = 'student' and new.student_code is null then
+    new.student_code := 'NSS26-' || lpad(nextval('public.student_code_seq')::text, 5, '0');
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists assign_student_code_before_insert on public.profiles;
+create trigger assign_student_code_before_insert
+before insert on public.profiles
+for each row execute procedure public.assign_student_code();
+
+-- New registrations are students only. Admin promotion is owner-only SQL:
+-- update public.profiles set role = 'admin' where id = '<AUTH_USER_UUID>';
+create policy "Students can update own basic profile"
+on public.profiles for update to authenticated
+using (id = auth.uid() and role = 'student')
+with check (id = auth.uid() and role = 'student');
+
+-- Admins can view the student roster via the existing Admin manage policy.
