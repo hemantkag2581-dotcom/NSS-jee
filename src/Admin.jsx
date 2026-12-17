@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import './Admin.css'
+import { supabase } from './lib/supabase'
 
 const QUESTION_KEY = 'nss-jee-questions-v1'
 const TEST_KEY = 'nss-jee-tests-v1'
@@ -45,7 +46,29 @@ function Admin({ onExit }) {
   const [notice, setNotice] = useState('')
   const [editingId, setEditingId] = useState(null)
   const [search, setSearch] = useState('')
+  const [students, setStudents] = useState([])
+  const [studentForm, setStudentForm] = useState({ fullName: '', password: '' })
+  const [studentBusy, setStudentBusy] = useState(false)
 
+  const loadStudents = async () => {
+    if (!supabase) return
+    const { data, error } = await supabase.from('profiles').select('id,full_name,student_code,created_at').eq('role','student').order('created_at',{ascending:false})
+    if (error) setNotice(error.message)
+    else setStudents(data || [])
+  }
+  const createStudent = async (event) => {
+    event.preventDefault()
+    if (!studentForm.fullName.trim() || studentForm.password.length < 8) { setNotice('Enter the student name and a password of at least 8 characters.'); return }
+    setStudentBusy(true); setNotice('')
+    try {
+      const { data, error } = await supabase.functions.invoke('admin-create-student', { body: studentForm })
+      if (error || data?.error) throw new Error(data?.error || error.message)
+      setNotice('Student created: ' + data.student.student_code + '. Share the ID and password manually in your WhatsApp group.')
+      setStudentForm({ fullName: '', password: '' })
+      await loadStudents()
+    } catch (error) { setNotice(error.message || 'Unable to create student.') }
+    finally { setStudentBusy(false) }
+  }
   const filtered = useMemo(() => questions.filter((q) => [q.statement, q.subject, q.chapter, q.topic].join(' ').toLowerCase().includes(search.toLowerCase())), [questions, search])
   const persistQuestions = (next) => { setQuestions(next); save(QUESTION_KEY, next) }
   const persistTests = (next) => { setTests(next); save(TEST_KEY, next) }
@@ -94,9 +117,20 @@ function Admin({ onExit }) {
   const exportTemplate = () => download('nss-jee-question-template.csv', [headers].map((r) => r.map(csvCell).join(',')).join('\n'))
   return <div className="admin-page">
     <header className="admin-header"><div><span className="admin-kicker">NSS JEE CELL · MANAGEMENT</span><h1>Admin workspace</h1><p>Manage the question bank, test drafts and chapter resources.</p></div><button className="admin-back" onClick={onExit}>← Back to website</button></header>
-    <div className="admin-warning"><b>Prototype storage:</b> changes are saved in this browser only. This is not yet a secure multi-user admin system; do not enter real student data or treat drafts as published tests.</div>
-    <nav className="admin-tabs">{[['questions','Question bank'],['tests','Test builder'],['resources','Chapter resources']].map(([id,label]) => <button key={id} className={tab===id?'active':''} onClick={() => { setTab(id); setNotice('') }}>{label}</button>)}</nav>
+    <div className="admin-warning"><b>Work in progress:</b> student accounts are stored in Supabase. Question bank and test drafts are still browser-local prototypes and are not published to students yet.</div>
+    <nav className="admin-tabs">{[['students','Students'],['questions','Question bank'],['tests','Test builder'],['resources','Chapter resources']].map(([id,label]) => <button key={id} className={tab===id?'active':''} onClick={() => { setTab(id); setNotice(''); if (id==='students') loadStudents() }}>{label}</button>)}</nav>
     {notice && <div className="admin-notice" role="status">{notice}</div>}
+    {tab === 'students' && <section className="admin-panel">
+      <div className="admin-panel-heading"><div><h2>Add a student</h2><p>Admin creates the account. NSS ID is assigned automatically; share credentials manually.</p></div><span className="admin-count">{students.length} students</span></div>
+      <form className="admin-form" onSubmit={createStudent}>
+        <label>Student full name<input required maxLength="100" value={studentForm.fullName} onChange={e=>setStudentForm({...studentForm,fullName:e.target.value})} placeholder="Student name" /></label>
+        <label>Password (minimum 8 characters)<input required minLength="8" maxLength="72" type="password" value={studentForm.password} onChange={e=>setStudentForm({...studentForm,password:e.target.value})} placeholder="Set student password" /></label>
+        <div className="admin-form-actions wide"><button className="admin-primary" disabled={studentBusy}>{studentBusy?'Creating…':'Create student account'}</button></div>
+      </form>
+      <div className="admin-list-heading"><h3>Registered students ({students.length})</h3><button onClick={loadStudents}>Refresh list</button></div>
+      <div className="admin-question-list">{students.map(student=><article key={student.id}><div><span>{student.student_code || 'ID pending'}</span><b>{student.full_name}</b><small>Created {new Date(student.created_at).toLocaleDateString()}</small></div></article>)}{!students.length&&<p className="admin-footnote">No students loaded yet. Open this tab or press Refresh list.</p>}</div>
+      <p className="admin-footnote">Passwords are never displayed or stored in this admin page after account creation. Share the password you entered directly with the student through your WhatsApp group.</p>
+    </section>}
     {tab === 'questions' && <section className="admin-panel">
       <div className="admin-panel-heading"><div><h2>{editingId ? 'Edit question' : 'Create a question'}</h2><p>Add a question with its answer, marking scheme and optional image URL.</p></div><div className="admin-tools"><button onClick={exportTemplate}>Download CSV template</button><button onClick={exportQuestions}>Export questions CSV</button><label className="admin-upload">Import CSV<input type="file" accept=".csv,text/csv" onChange={importCSV} /></label></div></div>
       <form className="admin-form" onSubmit={saveQuestion}>
