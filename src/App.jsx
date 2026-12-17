@@ -27,6 +27,13 @@ function App() {
 
   const acceptSession = useCallback((session) => { setAuthSession(session); setAuthRequired(false) }, [])
   useEffect(() => {
+    if (!supabase) return undefined
+    let active = true
+    supabase.auth.getSession().then(({ data }) => { if (active && data.session) setAuthSession(data.session) })
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => { if (active) setAuthSession(session) })
+    return () => { active = false; listener.subscription.unsubscribe() }
+  }, [])
+  useEffect(() => {
     let active = true
     if (!authSession || !supabase) { setUserProfile(null); return undefined }
     supabase.from('profiles').select('role,student_code,full_name').eq('id', authSession.user.id).single()
@@ -39,7 +46,7 @@ function App() {
   const closeMenu = () => setMenuOpen(false)
 
   if (authRequired || (adminOpen && !authSession)) return <Auth onAuthenticated={acceptSession} />
-  if (authSession && !userProfile) return <main className="auth-shell"><section className="auth-card"><h1>Loading your account…</h1></section></main>
+  if (authSession && !userProfile) return <main className="auth-shell"><section className="auth-card"><h1>Loading your account…</h1><p>If this takes too long, check your Supabase profile setup or sign in again.</p><button className="auth-back" onClick={signOut}>Sign out</button></section></main>
   if (adminOpen && userProfile?.role === 'admin') return <Admin onExit={() => setAdminOpen(false)} />
   if (adminOpen && userProfile?.role !== 'admin') return <main className="auth-shell"><section className="auth-card"><h1>Admin access required</h1><p>This account is not authorized as an administrator.</p><button className="auth-submit" onClick={signOut}>Sign out</button></section></main>
   if (examPaper) return <Exam paper={examPaper} onExit={() => setExamPaper(null)} />
