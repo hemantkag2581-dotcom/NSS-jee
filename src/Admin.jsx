@@ -77,7 +77,9 @@ function Admin({ onExit }) {
   const createTest = (event) => {
     event.preventDefault()
     if (!testForm.name.trim()) return
-    persistTests([...tests, { ...testForm, id: crypto.randomUUID?.() ?? String(Date.now()), status: 'Draft', createdAt: new Date().toISOString() }])
+    if (!selectedQuestionIds.length) { setNotice('Select at least one question from the question bank.'); return }
+    const selectedQuestions = questions.filter((q) => selectedQuestionIds.includes(q.id))
+    persistTests([...tests, { ...testForm, questionIds: selectedQuestionIds, questionCount: selectedQuestions.length, id: crypto.randomUUID?.() ?? String(Date.now()), status: 'Draft', createdAt: new Date().toISOString() }])
     setTestForm({ name: '', examType: 'JEE Main', paper: 'Both papers', markingSchemePreset: 'Custom per question', duration: 180, questionCount: 75, marks: 300 }); setSelectedQuestionIds([]); setNotice('Test draft created with selected question IDs. Live exam publishing is not connected yet.')
   }
   const addResource = (event) => {
