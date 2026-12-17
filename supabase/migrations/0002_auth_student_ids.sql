@@ -28,7 +28,7 @@ set search_path = public
 as $$
 begin
   if new.role = 'student' and new.student_code is null then
-    new.student_code := 'NSS26-' || lpad(nextval('public.student_code_seq')::text, 5, '0');
+    new.student_code := 'NSS' || to_char(current_date, 'YY') || '-' || lpad(nextval('public.student_code_seq')::text, 5, '0');
   end if;
   return new;
 end;
@@ -43,6 +43,10 @@ for each row execute procedure public.assign_student_code();
 update public.profiles
 set student_code = 'NSS26-' || lpad(nextval('public.student_code_seq')::text, 5, '0')
 where role = 'student' and student_code is null;
+
+-- Prevent students from changing their own role, NSS ID, or login email.
+revoke update on public.profiles from authenticated;
+grant update (full_name) on public.profiles to authenticated;
 
 -- New registrations are students only. Admin promotion is owner-only SQL:
 -- update public.profiles set role = 'admin' where id = '<AUTH_USER_UUID>';
