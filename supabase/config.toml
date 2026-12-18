@@ -1,2 +1,11 @@
 [functions.student-login]
 verify_jwt = false
+
+[functions.admin-create-student]
+verify_jwt = false
+
+[functions.admin-create-admin]
+verify_jwt = false
+
+[functions.ai-import-paper]
+verify_jwt = false
