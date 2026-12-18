@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import './Exam.css'
 import { jeeMainPaper } from './jeeMain2025Paper'
 import ExamResults from './ExamResults'
+import { supabase } from './lib/supabase'
 
 function isQuestionResponseCorrect(question, response) {
   if (response === undefined || response === '') return false
@@ -11,7 +12,7 @@ function isQuestionResponseCorrect(question, response) {
   return question.acceptedValues?.includes(responseText) ?? responseText === String(question.correctValue)
 }
 
-function Exam({ onExit, paper = jeeMainPaper }) {
+function Exam({ onExit, paper = jeeMainPaper, paperKey = 'jee-main-2025-jan-28-shift-1', studentId }) {
   const sectionNames = paper.sections.map((section) => section.name)
   const sectionShort = sectionNames.map((name) => name.replace(/ \((MCQ|Numerical)\)$/, ''))
   const sectionSizes = paper.sections.map((section) => section.questions.length)
@@ -26,6 +27,10 @@ function Exam({ onExit, paper = jeeMainPaper }) {
   const [secondsLeft, setSecondsLeft] = useState(paper.durationSeconds)
   const [showSubmit, setShowSubmit] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [saveStatus, setSaveStatus] = useState('')
+  const [rankInfo, setRankInfo] = useState(null)
+  const [saveRetry, setSaveRetry] = useState(0)
+  const resultSaved = useRef(false)
 
   useEffect(() => {
     if (stage !== 'exam' || submitted) return undefined
@@ -80,6 +85,56 @@ function Exam({ onExit, paper = jeeMainPaper }) {
     result.maximumScore = (paper.questionCount - result.excluded) * 4
     return result
   }, [answers, paper])
+
+  useEffect(() => {
+    if (!submitted || resultSaved.current) return
+    resultSaved.current = true
+    if (!supabase || !studentId) {
+      setSaveStatus('Result history needs a signed-in student account and Supabase connection.')
+      return
+    }
+    const save = async () => {
+      try {
+        setSaveStatus('Saving your result and calculating rank…')
+        const positiveMarks = resultStats.correct * 4
+        const negativeMarks = resultStats.incorrect
+        const { error } = await supabase.from('student_test_results').insert({
+          student_id: studentId,
+          test_key: paperKey,
+          test_title: paper.title,
+          score: resultStats.score,
+          maximum_score: resultStats.maximumScore,
+          positive_marks: positiveMarks,
+          negative_marks: negativeMarks,
+          correct_count: resultStats.correct,
+          incorrect_count: resultStats.incorrect,
+          unattempted_count: resultStats.unattempted,
+          result_data: { answers, resultStats },
+        })
+        if (error) {
+          setSaveStatus(`Could not save result: ${error.message}`)
+          console.error('Unable to save student result:', error.message)
+          return
+        }
+        const { data: rankData, error: rankError } = await supabase.rpc('get_my_test_rank', { p_test_key: paperKey })
+        if (rankError || !rankData?.[0]) {
+          setSaveStatus('Result saved. Rank is not available yet.')
+          return
+        }
+        setRankInfo(rankData[0])
+        setSaveStatus('Result saved to your history.')
+      } catch (error) {
+        setSaveStatus(`Could not save result: ${error instanceof Error ? error.message : String(error)}`)
+        console.error('Unable to save student result:', error instanceof Error ? error.message : error)
+      }
+    }
+    save()
+  }, [submitted, studentId, paperKey, paper, resultStats, answers, saveRetry])
+
+  const retrySave = () => {
+    resultSaved.current = false
+    setSaveRetry((value) => value + 1)
+  }
 
   const goTo = (nextSection, nextQuestion) => {
     setSection(nextSection)
@@ -214,7 +269,7 @@ function Exam({ onExit, paper = jeeMainPaper }) {
       </main>
 
       {showSubmit && <div className="submit-overlay" role="presentation"><div className="submit-dialog" role="dialog" aria-modal="true" aria-labelledby="submit-title"><button className="dialog-close" onClick={() => setShowSubmit(false)} aria-label="Close">×</button><span className="dialog-icon">?</span><h2 id="submit-title">Submit your test?</h2><p>You have answered {answeredCount} questions. You can still return to the paper before submitting.</p><div className="dialog-stats"><span><b>{answeredCount}</b> Answered</span><span><b>{resultStats.unattempted}</b> Remaining</span></div><div className="dialog-actions"><button onClick={() => setShowSubmit(false)}>Review test</button><button onClick={submit}>Submit test</button></div></div></div>}
-      {submitted && <ExamResults paper={paper} answers={answers} resultStats={resultStats} onExit={leaveExam} />}
+      {submitted && <ExamResults paper={paper} answers={answers} resultStats={resultStats} rankInfo={rankInfo} saveStatus={saveStatus} onRetrySave={retrySave} onExit={leaveExam} />}
     </div>
   )
 }
