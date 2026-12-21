@@ -1,62 +1,85 @@
 # NSS JEE authentication setup
 
-Apply these steps once for the Supabase project connected to this repository.
+Apply the steps below to the Supabase project connected to this repository.
 
-## 1. Configure the frontend
+## 1. Frontend configuration
 
-Copy `.env.example` to `.env.local` and set:
+Set these values in the root `.env.local` file:
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_PUBLISHABLE_KEY`
 
-Never put the Supabase service-role key in a `VITE_*` variable or browser code.
+Never put the Supabase service-role key in a `VITE_*` variable, browser code, or GitHub.
 
-## 2. Apply database migrations
+## 2. Database migrations
 
-Run the SQL files in order in Supabase SQL Editor:
+For a fresh project, run these SQL files in order in Supabase SQL Editor:
 1. `supabase/migrations/0001_initial_schema.sql`
 2. `supabase/migrations/0002_auth_student_ids.sql`
+3. `supabase/migrations/0003_admin_student_accounts.sql`
+4. `supabase/migrations/0004_service_role_profiles.sql`
+5. `supabase/migrations/0005_student_test_results.sql`
+6. `supabase/migrations/0006_admin_content_builder.sql`
+7. `supabase/migrations/0007_ai_pdf_import.sql`
+8. `supabase/migrations/0008_scheduled_tests.sql`
+9. `supabase/migrations/0009_scheduled_test_table_grants.sql`
+10. `supabase/migrations/0010_entry_window_single_attempt.sql`
+11. `supabase/migrations/0011_mentorship_and_admin_results.sql`
+12. `supabase/migrations/0012_editable_site_content.sql`
+13. `supabase/migrations/0013_admin_gallery_photo_management.sql`
 
-The second migration creates student IDs such as `NSS26-00001` (year prefix changes automatically), stores a contact-email lookup, and prevents students from changing their role or student ID.
+If migrations 0001–0011 were already applied, run 0012–0013. Migration 0012 adds editable Gallery, About and Mentorship content plus public gallery images managed by authenticated admins. Migration 0013 lets admins remove gallery photos uploaded by any admin. Migration 0008 adds scheduled exam delivery and server-side scoring. Migration 0009 grants authenticated users the required exam-table privileges while RLS limits access to their own attempts. Migration 0010 adds a configurable entry cutoff, starts each student's timer when their single attempt begins, and lets admins edit a live test. Migration 0011 enables mentorship registration, admin result access, and saved question snapshots for result review.
 
-## 3. Deploy the Student ID login function
+## 3. Deploy Edge Functions
 
-Install and sign in to the Supabase CLI, link the existing Supabase project, then run:
+From the repository root, deploy the functions:
 
 ```sh
 supabase functions deploy student-login
+supabase functions deploy admin-create-student
+supabase functions deploy admin-create-admin
+supabase functions deploy ai-import-paper
 ```
 
-Set the Edge Function secrets through the Supabase project/CLI:
-- `SUPABASE_URL`
-- `SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY`
+The `student-login` function accepts student NSS IDs. Both account-creation functions verify the signed-in caller's admin role on the server before creating an account.
 
-The service-role key is server-only. Do not add it to frontend environment variables, source files, or GitHub.
+Supabase provides the standard `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` Edge Function environment variables. The service-role key must remain server-side only.
 
-## 4. Create the first Admin
+For AI paper import, save `GEMINI_API_KEY` in Supabase Dashboard → Edge Functions → Secrets. The optional `GEMINI_MODEL` secret overrides the model name used by the importer. Do not paste the API key into this repository, website, or chat. Gemini processes the PDF; uploaded copies are stored temporarily in a private bucket and removed after extraction. The AI output stays an editable draft until an admin reviews and saves it.
 
-1. Register the intended admin email through Supabase Auth (or invite it from the Supabase dashboard).
-2. Verify the email if email confirmation is enabled.
-3. Find the user's UUID in Supabase Authentication > Users.
-4. Run this in SQL Editor, replacing the placeholder with that exact UUID:
+## 4. Create the first administrator (owner setup, once)
+
+The website intentionally has no public admin sign-up. A project owner must provision the first admin once:
+
+1. In Supabase Authentication > Users, create or invite the first admin using their email. For an immediately usable account, set a password and confirm the email in the dashboard.
+2. In SQL Editor, look up and verify that exact account:
+
+```sql
+select id, email from auth.users where lower(email) = lower('first-admin@example.com');
+```
+
+3. Promote only the verified UUID from the query result:
 
 ```sql
 update public.profiles
 set role = 'admin'
-where id = '<AUTH_USER_UUID>';
+where id = '<VERIFIED_AUTH_USER_UUID>';
 ```
 
-Admin login uses that authorized email and password. Public registration can only create Student accounts.
+The first admin can now choose **Admin Login** on the website. Admin login uses the provisioned email and password.
 
-## 5. Student registration and login
+## 5. Add more admins and students from Admin workspace
 
-Students register with name, email, and a password of at least 8 characters. If email confirmation is enabled, they verify their email and initially sign in with the registered email. The assigned NSS ID is shown in the signed-in navigation/profile; subsequent logins use that NSS ID and password.
+An authorized admin can open **Admins** to create another admin with their name, email, and a password. The server verifies the caller's admin role before assigning the new account the admin role. The new admin signs in from **Admin Login**.
 
-## Current scope and remaining work
+To add a student, open **Students**, enter their name and set a password (at least 8 characters). The database assigns a unique NSS ID automatically. Share the ID and password manually with the student; the site does not email or display passwords after account creation.
 
-- Authentication UI and role checks are implemented.
-- Student ID assignment and lookup are implemented in the migration/Edge Function.
-- Admin question/test/resource data in the current Admin page is still browser-local storage, not yet synced to Supabase.
-- Admin-created tests are not yet published to the student exam engine.
-- JEE Advanced question rendering and its marking/evaluation engine still need implementation before Advanced papers can be taken as live exams.
-- Configure SMTP/email templates, password reset, rate limits, and production domain/CORS settings before public launch.
+Student accounts use a private internal Auth email address only because Supabase Auth requires an email identifier internally. Students never need that address; they sign in with NSS ID and password, and no verification email is sent for admin-created accounts.
+
+## Current scope
+
+- First admin provisioning is owner-only through Supabase. Signed-in admins can create additional admin accounts and admin-created student accounts; students sign in with their NSS ID.
+- Admin questions, test drafts, scheduled publishing, student exam delivery, response autosave and server-side scoring load from Supabase. A future start time publishes a test; the admin also chooses the last entry time, and each student gets the configured duration from their one attempt start.
+- AI paper import requires the `GEMINI_API_KEY` Supabase Edge Function secret. Optionally set `GEMINI_MODEL`; the default model is configured in the function. Never put the AI key in a `VITE_*` variable or browser code.
+- Existing localStorage drafts are not uploaded automatically. If this browser has local drafts, the admin workspace offers an **Import this browser’s saved content** action.
+- The Results corner shows a student's own past attempts and a rank based on each student's best score for that paper. It shows aggregate rank only, not other students' names or results.
+- Scheduled-test delivery is separate from the static JEE Main practice papers. Students may start once between the scheduled start and the admin-selected entry cutoff; each gets the configured duration from their first start. Admins can edit a live test. The scheduled exam supports single choice, multiple choice, numerical and matrix-match responses; check each question and answer key before publishing.

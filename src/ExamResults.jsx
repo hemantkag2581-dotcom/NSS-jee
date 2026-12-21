@@ -45,7 +45,7 @@ function sectionStats(section, sectionIndex, answers, hasAnswerKey) {
   }, { score: 0, correct: 0, incorrect: 0, unanswered: 0, answered: 0, excluded: 0 })
 }
 
-function ExamResults({ paper, answers, resultStats, onExit }) {
+function ExamResults({ paper, answers, resultStats, rankInfo = null, saveStatus = '', onRetrySave, onExit }) {
   const hasAnswerKey = paper.hasAnswerKey !== false
   const [view, setView] = useState(hasAnswerKey ? 'prompt' : 'questions')
   const [selectedQuestionKey, setSelectedQuestionKey] = useState(null)
@@ -68,6 +68,8 @@ function ExamResults({ paper, answers, resultStats, onExit }) {
         <span className="result-eyebrow">PRACTICE SESSION COMPLETE</span>
         <h2 id="result-choice-title">Would you like to see your score?</h2>
         <p>Your score, positive and negative marks, and subject-wise question review are ready.</p>
+        {saveStatus && <p className="result-save-status" role="status">{saveStatus}</p>}
+        {saveStatus.startsWith('Could not save result:') && <button className="result-retry-save" onClick={onRetrySave}>Retry saving result</button>}
         <div className="result-choice-actions">
           <button className="result-primary-button" onClick={() => setView('score')}>Yes, show my score</button>
           <button className="result-secondary-button" onClick={() => setView('questions')}>Review questions first</button>
@@ -97,6 +99,9 @@ function ExamResults({ paper, answers, resultStats, onExit }) {
           <strong>{resultStats.score}<small> / {resultStats.maximumScore}</small></strong>
           <span>{resultStats.correct} correct · {resultStats.incorrect} incorrect · {resultStats.unattempted} unanswered{resultStats.excluded ? ` · ${resultStats.excluded} excluded` : ''}</span>
         </div>
+        {saveStatus && <div className="result-save-status" role="status">{saveStatus}</div>}
+        {saveStatus.startsWith('Could not save result:') && <button className="result-retry-save" onClick={onRetrySave}>Retry saving result</button>}
+        {rankInfo && <div className="result-rank-summary"><span>Your best rank among test takers</span><b>#{rankInfo.rank_position}</b><small>of {rankInfo.participant_count} students · best score {rankInfo.best_score}</small></div>}
         <div className="result-mark-breakdown">
           <article className="positive-result-mark"><span>Positive marks</span><b>+{positiveMarks}</b><small>{resultStats.correct} × 4</small></article>
           <article className="negative-result-mark"><span>Negative marks</span><b>{negativeMarks ? `−${negativeMarks}` : '0'}</b><small>{resultStats.incorrect} × 1</small></article>
